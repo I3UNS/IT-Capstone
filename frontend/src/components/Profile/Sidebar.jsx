@@ -16,7 +16,7 @@ const Sidebar = ({ data }) => {
         <div className='flex flex-col items-center justify-center'>
 
             {/* 
-                Image Import Issue - Not working as intended 
+                Image Import Issue - Not working as intended || Reason: User data is not pulled from database
                     <img src={data.avatar} className='h-[12vh]' /> 
             */}
             
@@ -69,6 +69,12 @@ const Sidebar = ({ data }) => {
                 className="text-zinc-100 font-semibold w-full py-2 text-center hover:bg-zinc-900 rounded transition-all duration-300"
             >
                 Add Book
+            </Link>
+            <Link
+                to="/profile/update-book"
+                className="text-zinc-100 font-semibold w-full py-2 text-center hover:bg-zinc-900 rounded transition-all duration-300"
+            >
+                Update Book
             </Link>
             {/* Tweak the settings for the admins */}
             <Link

@@ -17,6 +17,7 @@ import OrderHistory from "./components/Profile/OrderHistory";
 import Settings from "./components/Profile/Settings";
 import Orders from "./pages/Orders";
 import AddBook from "./pages/AddBook";
+import UpdateBook from "./pages/UpdateBook";
 
 const App = () => {
 
@@ -49,7 +50,10 @@ const App = () => {
             <Route index element={<Orders />}/> 
           )}
           {role === "admin" && (
-            <Route path="/profile/add-book" element={<AddBook />}/>
+            <>
+              <Route path="/profile/add-book" element={<AddBook />}/>
+              <Route path="/profile/update-book" element={<UpdateBook />}/>
+            </>
           )}
           <Route path="/profile/orderHistory" element={<OrderHistory />}/>
           <Route path="/profile/settings" element={<Settings />}/>

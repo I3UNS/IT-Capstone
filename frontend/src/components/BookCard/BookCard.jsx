@@ -17,8 +17,7 @@ const BookCard = ({data, wishlist}) => {
       {},
       { headers }
     );
-    alert(response.data.message);
-    
+    alert(response.data.message); 
   }
 
   return (

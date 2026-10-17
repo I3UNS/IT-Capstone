@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import axios from 'axios';
 import Loader from '../Loader/Loader';
 import { CiBookmark } from "react-icons/ci";
@@ -13,7 +13,7 @@ const BookDetails = () => {
     const [Book, setBook] = useState();
     const isUserLoggedIn = useSelector((state) => state.auth.isLoggedIn);
     const role = useSelector((state) => state.auth.role);
-    
+
   useEffect(() => {
     const fetch = async() => {
       const response = await axios.get(
@@ -47,7 +47,7 @@ const BookDetails = () => {
   };
 
   const handleEdit = async () => {
-    const response = await axios.get(
+    const response = await axios.put(
       "http://localhost:3000/api/v1/update-book",
       {},
       { headers }
@@ -56,7 +56,7 @@ const BookDetails = () => {
   };
 
   const handleDelete = async () => {
-    const response = await axios.get(
+    const response = await axios.delete(
       "http://localhost:3000/api/v1/delete-book",
       {},
       { headers }
@@ -94,12 +94,18 @@ const BookDetails = () => {
 
                     {isUserLoggedIn === true && role ==="admin" && (
                       <div className='flex flex-col gap-4 mb-[100%]'>
-                        <button 
-                          className='bg-white rounded-full text-3xl p-4 hover:text-green-600'
-                          onClick={ handleEdit }
+
+                        <Link
+                          to="/profile/update-book"
                         >
+                          <button 
+                            className='bg-white rounded-full text-3xl p-4 hover:text-green-600'
+                            onClick={ handleEdit }
+                          >
                           <FaRegEdit />
-                        </button>
+                          </button>
+                        </Link>
+
                         <button 
                           className='group bg-white rounded-full text-3xl p-4 hover:text-green-600 mt-4'
                           onClick={ handleDelete }

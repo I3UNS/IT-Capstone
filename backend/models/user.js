@@ -36,11 +36,6 @@ const user = new mongoose.Schema({
         ref: "order",
         },
     ],
-    //Refer to the diagrams for better understanding of the requirements
-    // address: {
-    //     type: String, 
-    //     required: true,
-    // },
     wishlists: [
         { 
             type: mongoose.Types.ObjectId,

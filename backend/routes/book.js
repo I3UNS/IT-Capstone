@@ -35,8 +35,8 @@ router.put("/update-book", authenticateToken, async (req, res) => {
         /*  BUG: bookId is undefined despite being declared in the headers tab. 
             Solution: Express converts all params in lowercase. Thus it is case sensitive ( bookId !== bookid ).
         */
-        const { bookid }= req.headers;
-        await Book.findByIdAndUpdate(bookid, {
+        const { bookId }= req.headers;
+        await Book.findByIdAndUpdate(bookId, {
             url: req.body.url, 
             title: req.body.title,
             genre: req.body.genre,
@@ -53,8 +53,9 @@ router.put("/update-book", authenticateToken, async (req, res) => {
 //Delete book
 router.delete("/delete-book", authenticateToken, async (req, res) => {
     try {
-        const { bookid } = req.headers;
-        await Book.findByIdAndDelete(bookid);
+        const { bookId } = req.headers;
+        await Book.findByIdAndDelete(bookId);
+        
         return res.status(200).json({ message: "Book deleted successfully" });
     } catch (error) {
         console.log(error);
