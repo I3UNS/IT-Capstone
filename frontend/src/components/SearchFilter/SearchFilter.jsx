@@ -36,6 +36,13 @@ const SearchFilter = () => {
     console.log(allChecks)
   }
 
+  const handleOnBtnClicks = async (e) => {
+    const isBtnDisabled = !e.target.disabled? "false" : "true";
+    console.log(isBtnDisabled);
+    console.log("name: " + e.target.name)
+    console.log(e.target)
+  }
+
   return (
     <div className='bg-zinc-800 mt-4 mb-4 p-8 rounded-xl'>
       <SearchBar />
@@ -43,6 +50,7 @@ const SearchFilter = () => {
       <h2 className='text-2xl mt-4 mb-4'>Filter by Categories</h2>
       <h2 className='text-xl mt-4 mb-4 underline underline-offset-3'>Genres</h2>
 
+    {/* Insert a mapped list of all the genre from the database */}
       <div className='flex flex-col'>
         <label className="flex space-between gap-2" htmlFor="">
           <input 
@@ -50,40 +58,9 @@ const SearchFilter = () => {
             name="action" 
             id="action"
             value={Genre}
-            onClick={(e) => handleFilter((e.target.checked))}
+            onClick={(e) => handleOnBtnClicks(e)}
           />
            Action
-        </label>
-        
-        <label className="flex space-between gap-2" htmlFor=""> 
-          <input 
-            type="checkbox" 
-            name="adventure" 
-            id="adventure"/>
-          Adventure
-        </label>
-        <label className="flex space-between gap-2" htmlFor=""> 
-          <input 
-            type="checkbox" 
-            name="drama" 
-            id="drama"/>
-          Drama
-        </label>
-        
-        <label className="flex space-between gap-2" htmlFor="">
-          <input 
-            type="checkbox" 
-            name="philosophy" 
-            id="philosophy"/>
-          Philosophy
-        </label>
-
-        <label className="flex space-between gap-2" htmlFor=""> 
-          <input 
-            type="checkbox" 
-            name="fantasy" 
-            id="fantasy" />
-          Fantasy
         </label>
       </div>
     </div>
