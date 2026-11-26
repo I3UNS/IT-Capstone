@@ -5,11 +5,11 @@ import BookCard from '../components/BookCard/BookCard'
 import SearchFilter from '../components/SearchFilter/SearchFilter'
 import SearchBar from '../components/SearchBar/SearchBar'
 
-
-
 const Books = () => {
   const [Book, setBook] = useState();
   const [FilteredGenre, setFilteredGenre] = useState();
+  const [Options, setOptions] = useState();
+  const [FilteredOptions, setFilteredOptions] = useState();
 
   useEffect(() => {
     const fetch = async() => {
@@ -17,7 +17,7 @@ const Books = () => {
         "http://localhost:3000/api/v1/get-all-books"
       );
       setBook(response.data.data);
-
+      
       // Genres are grabbed from the database and dynamically updated on the mapped list (FilteredGenres)
       const allGenres = [response.data.data.map(
         obj => obj.genre.toLowerCase())]
@@ -34,6 +34,18 @@ const Books = () => {
     fetch();
   }, [])
   
+  const handleOptions = (e) => {
+    const target = e.target;
+    const value = target.type === "checkbox" ? target.checked : target.value;
+    const name = target.name; 
+    setOptions(values => ({...values, [name]: value}))
+    const index = Object.entries(Options)
+                        .filter(([key, value]) => value === true)
+                        .map(([key]) => key)
+    console.log(index);
+    setFilteredOptions(index);
+  }
+
   return (
     <div className='bg-zinc-900 h-screen px-12 py-8'>
       <div className='text-yellow-100 gap-10 flex'>
@@ -61,12 +73,36 @@ const Books = () => {
                   type="checkbox" 
                   name={items} 
                   id="action"
-                  onClick={(e) => console.log(e.target.name)}
+                  onChange={handleOptions}
                 />
                 {items}
               </label>
+
             </div>
           )}
+          
+              <div>
+                <h2>Options: </h2>
+                {FilteredOptions && FilteredOptions.map(
+                  (options, i) => 
+                  <div 
+                    key={i}
+                    className='text-2xl p-6 rounded bg-zinc-700'>
+                    {options}
+                  </div>
+                )}
+
+                <div>
+                  {Book && Book
+                                .filter(book => Object.values(book.genre.toLowerCase().includes(FilteredOptions)))
+                                .map(
+                                      ( items, i ) => 
+                                        <div key={i}>
+                                          <BookCard data={ items }/>{" "} 
+                                        </div>
+                                    )}
+                </div>
+              </div>
           </div>
           
           <div className='my-8 grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 gap-4'>
