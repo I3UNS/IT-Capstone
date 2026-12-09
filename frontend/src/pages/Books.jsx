@@ -17,7 +17,7 @@ const Books = () => {
   }, [])
   
   return (
-    <div className='bg-zinc-900 h-screen px-12 py-8'>
+    <div className='bg-zinc-900 h-full px-12 py-8'>
       <div className='text-yellow-100 gap-10 flex'>
         <h4 className='mt-2 text-3xl'>Books</h4>
         <div><SearchBar /></div>
