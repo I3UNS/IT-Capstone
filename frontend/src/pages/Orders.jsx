@@ -4,11 +4,14 @@ import Loader from '../components/Loader/Loader';
 import { Link } from 'react-router-dom';
 import { IoMdCheckmark } from "react-icons/io";
 import { FaExternalLinkAlt } from "react-icons/fa";
+import UserDetails from './UserDetails';
 
 const Orders = () => {
   const [Order, setOrder] = useState()
   const [Option, setOption] = useState(-1);
   const [Value, setValue] = useState({ status: "" });
+  const [UserDiv, setUserDiv] = useState("hidden");
+  const [UserDivData, setUserDivData] = useState()
 
   const headers = {
     id: localStorage.getItem("id"),
@@ -139,15 +142,29 @@ const Orders = () => {
                   </button>
                 </div>
               </div>
-              <button className='flex flex-col-reverse items-center gap-2 hover:cursor-pointer hover:text-blue-500 transition-all duration-300'>
+              <button 
+                className='flex flex-col-reverse items-center gap-2 hover:cursor-pointer hover:text-blue-500 transition-all duration-300'
+                onClick={() => {
+                  setUserDiv("fixed");
+                  setUserDivData(items.user);
+                }}>
                 <h1>Details </h1>
                 <FaExternalLinkAlt />
               </button>
             </div>
           )
-        )}
+      )}
+
+      {UserDivData && (
+        <UserDetails
+          UserDivData={UserDivData}
+          UserDiv={UserDiv}
+          setUserDiv={setUserDiv}
+        />
+      )}
+      
       </div>
-     )}
+    )}
     </>
   )
 }
