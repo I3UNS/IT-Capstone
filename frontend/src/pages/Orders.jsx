@@ -1,12 +1,154 @@
-import React from 'react'
+import axios from 'axios';
+import React, { useEffect, useState } from 'react'
+import Loader from '../components/Loader/Loader';
+import { Link } from 'react-router-dom';
+import { IoMdCheckmark } from "react-icons/io";
+import { FaExternalLinkAlt } from "react-icons/fa";
 
 const Orders = () => {
+  const [Order, setOrder] = useState()
+  const [Option, setOption] = useState(-1);
+  const [Value, setValue] = useState({ status: "" });
+
+  const headers = {
+    id: localStorage.getItem("id"),
+    authorization: `Bearer ${localStorage.getItem("token")}`,
+  }
+
+  useEffect(() => {
+    const fetch = async() => {
+      const response = await axios.get("http://localhost:3000/api/v1/get-all-orders", 
+        { headers }
+      );
+      setOrder(response.data.data);
+    }
+    fetch();
+  }, [Order])
+
+  const handleStatusUpdate = (e) => {
+    const { value } = e.target;
+    setValue({ status: value });
+  };
+
+  const submitUpdates = async (i) => {
+    const id = Order[i]._id;
+    const response = await axios.put(
+      `http://localhost:3000/api/v1/update-order-status/${id}`,
+      Value, 
+      { headers }
+    );
+    alert(response.data.message);
+  };
+
   return (
-    <div className='h-screen bg-zinc-900'>
-      <h1 className='text-white text-3xl text-start mt-[2%]'>
-        Orders (WIP)
-      </h1>
-    </div>
+    <>
+      {!Order && (
+        <div className='h-[100%] flex items-center justify-center'><Loader /></div>
+      )}
+
+     {Order && Order.length > 0 && (
+      <div className='h-[100%] p-0 md:p-4 text-zinc-100'>
+        <h1 className='text-3xl md:text-5xl font-semibold text-zinc-500 mb-8'>
+          Orders
+        </h1>
+        <div className='mt-4 bg-zinc-800 w-full font-semibold border-b-4 border-zinc-400 rounded p-4 flex gap-2'>
+          <div className='w-[3%]'>
+            <h1 className='text-center'>Sr.</h1>
+          </div>
+          <div className='w-[22%]'>
+            <h1 className='text-center'>Books</h1>
+          </div>
+          <div className='w-[45%]'>
+            <h1 className='text-center'>Description</h1>
+          </div>
+          <div className='w-[4%]'>
+            <h1 className='text-center'>Price</h1>
+          </div>
+          <div className='w-[20%]'>
+            <h1 className='text-center'>Status</h1>
+          </div>
+          <div className='w-none md:w-[5%] hidden md:block'>
+            <h1 className='text-center'>User</h1>
+          </div>
+        </div>
+
+        {Order.map(
+          (items, i) => (
+            <div className='bg-zinc-800 w-full rounded p-4 flex gap-2 hover:bg-zinc-900'>
+              <div className='w-[3%]'>
+                <h1 className='text-center'>{i+1}</h1>
+              </div>
+              <div className='w-[40%] md:w-[22%] hover:text-blue-500 hover:font-semibold hover:cursor-pointer transition-all duration-300'>
+                <Link
+                  to={`/book-details/${items.book._id}`}
+                >
+                  {items.book.title}
+                </Link>
+              </div>
+              <div className='w-0 md:w-[45%] hidden md:block'>
+                <h1>{items.book.desc.slice(0, 50)}</h1>
+              </div>
+              <div className='w-[17%] md:w-[9%]'>
+                <h1>{items.book.price}</h1>
+              </div>
+              <div className='w-[30%] md:w-[16%]'>
+                <h1 className='font-semibold'>
+                  <button 
+                    className='hover:scale-105 hover:cursor-pointer transition-all duration-300'
+                    onClick={() => setOption(i)}>
+                    {items.status === "Order Placed" ? (
+                      <div className='text-zinc-200'>{items.status}</div>
+                    ) : items.status === "Out for Delivery" ? (
+                      <div className='text-yellow-500'>{items.status}</div>
+                    ) : items.status === "Cancelled" ? (
+                      <div className='text-red-500'>{items.status}</div>
+                    ) : (
+                      <div className='text-green-500'>{items.status}</div>
+                    )}
+                  </button>
+                </h1>
+
+                <div className={`${Option === i ? "flex" : "hidden"} flex mt-4`}>
+                  <select 
+                    name="status" 
+                    id="" 
+                    className='bg-gray-800 p-2 rounded'
+                    onChange={handleStatusUpdate}
+                    value={Value.status}>
+                    {[
+                      "Order Placed",
+                      "Out for Delivery",
+                      "Delivered",
+                      "Cancelled",
+                    ].map((items, i) => (
+                      <option 
+                        className='p-4'
+                        value={items} 
+                        key={i}>
+                          {items}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    className='mx-4 hover:text-green-500 hover:cursor-pointer transition-all duration-300'
+                    onClick={() => {
+                      setOption(-1);
+                      submitUpdates(i);
+                    }}>
+                    <IoMdCheckmark />
+                  </button>
+                </div>
+              </div>
+              <button className='flex flex-col-reverse items-center gap-2 hover:cursor-pointer hover:text-blue-500 transition-all duration-300'>
+                <h1>Details </h1>
+                <FaExternalLinkAlt />
+              </button>
+            </div>
+          )
+        )}
+      </div>
+     )}
+    </>
   )
 }
 

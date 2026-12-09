@@ -17,6 +17,7 @@ const OrderHistory = () => {
       );
       setOrderHistory(response.data.data);
       
+      console.log(OrderHistory)
     }
     fetch();
   }, [])

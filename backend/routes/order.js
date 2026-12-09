@@ -74,12 +74,6 @@ router.get("/get-all-orders", authenticateToken, async (req, res) => {
 router.put("/update-order-status/:id", authenticateToken, async (req, res) => {
     try {
         const { id } = req.params;
-        
-        //Check admin access
-        const user = await User.findById(id);
-        if (user.role !== "admin"){
-            return res.status(400).json({ message: "You do not have admin access" });
-        };
 
         await Order.findByIdAndUpdate( id, {
             status: req.body.status
@@ -89,7 +83,7 @@ router.put("/update-order-status/:id", authenticateToken, async (req, res) => {
             message: "Status has been updated successfully.",
         });
     } catch (error) {
-        return res.status(500).json({ message: "An error has occurred." });
+        return res.status(500).json({ message: `An error has occurred. Error: ${error}` });
     }
 });
 module.exports = router;
