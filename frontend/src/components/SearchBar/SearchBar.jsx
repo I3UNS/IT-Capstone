@@ -12,7 +12,6 @@ const SearchBar = () => {
       const response = await axios.get(
         "http://localhost:3000/api/v1/get-all-books"
       );
-
       const bookDetail = response.data.data;      
       setBookDetail(bookDetail);
     };    
@@ -22,25 +21,26 @@ const SearchBar = () => {
   const handleInputChange = (e) => {
     const searchItem = e.target.value;
     const regex = searchItem.toLowerCase();
-    
     setSearchBook(searchItem)
 
-    const bookIDandTitle = bookDetail.map(book => [book._id, book.title]);
-
-    const filteredItems = bookIDandTitle.filter(bookTitle =>
-    {
-      if (bookTitle[1].match(regex)){
-        return (bookTitle[1]);
-      }  
-    });
-    
-    setFilteredBooks(filteredItems);    
+    if(searchItem === ""){
+      filteredBooks.length = 0;
+    } else {
+      const bookIDandTitle = bookDetail.map(book => [book._id, book.title]);
+      const filteredItems = bookIDandTitle.filter(bookTitle =>
+      {
+        if (bookTitle[1].match(regex)){
+          return (bookTitle[1]);
+        }  
+      });
+      setFilteredBooks(filteredItems);    
+    }
   }
 
     return (
-    <div className='bg-white p-2 w-2xl rounded-xl'>
+    <div className='bg-white p-2 absolute z-2 rounded-xl'>
         <input 
-            className='text-black text-ls p-2 w-xl rounded-xl'
+            className='text-black text-ls p-2 w-[100%] outline-none rounded-xl'
             type="text"
             value={searchBook}
             onChange={handleInputChange}

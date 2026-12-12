@@ -13,6 +13,12 @@ const book = new mongoose.Schema({
         type: String,
         required: true,
     },
+
+    genre: {
+        type: Array, default: [],
+        required: true
+    },
+
     price: {
         type: Number,
         required: true,

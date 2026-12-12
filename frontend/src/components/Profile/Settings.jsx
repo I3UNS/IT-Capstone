@@ -41,14 +41,14 @@ const Settings = () => {
   return (
     <>
       {!ProfileData && (
-        <div className='w-full h-[100%] flex items-center justify-center'>
+        <div className='w-full h-full flex items-center justify-center'>
           <Loader />
         </div>
       )}
       {ProfileData && (
         <div className='h-[100%] p-0 md:p-4 text-zinc-100'>
           <h1 className='text-3xl md:text-5xl font-semibold text-zinc-500 mb-8'>
-            Settings (WIP)
+            Settings
           </h1>
           <div className='flex gap-12'>
             <div className=''>

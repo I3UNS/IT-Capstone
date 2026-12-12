@@ -80,7 +80,7 @@ const Sidebar = ({ data }) => {
         </div>
         )}
         <button 
-            className='bg-zinc-900 w-3/6 py-2 rounded lg:w-full mt-6 lg:mt-4 text-white font-semibold flex items-center justify-center hover:bg-white hover:text-zinc-900 transition-all duration-300'
+            className='bg-zinc-900 w-3/6 py-2 rounded-xl lg:w-full mt-6 lg:mt-4 text-white font-semibold flex items-center justify-center hover:bg-white hover:text-zinc-900 transition-all duration-300'
             onClick={() => {
                 dispatch(authActions.logout());
                 dispatch(authActions.changeRole("user"));

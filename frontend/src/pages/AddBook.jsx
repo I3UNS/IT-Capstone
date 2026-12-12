@@ -3,10 +3,16 @@ import React, { useState } from 'react'
 
 const AddBook = () => {
 
+    const genres = [
+        "Action", "Adventure", "Drama", 
+        "Fantasy", "Thriller", "Romance", 
+        "Comedy", "Philosophy", "Others"
+    ];
     const [Book, setBook] = useState({
         url: "",
         title: "",
         author: "",
+        genre: [],
         price: "",
         desc: "",
     });
@@ -20,6 +26,12 @@ const AddBook = () => {
     const { name, value } = e.target;
     setBook({...Book, [name]: value});
   };
+
+  const updateGenreArr = (e) => {
+    const target = e.target;
+    const value = target.value;
+    Book.genre.push(value)
+  }
 
   const submit = async () => {
     try {
@@ -41,9 +53,13 @@ const AddBook = () => {
                 url: "",
                 title: "",
                 author: "",
+                genre: [],
                 price: "",
                 desc: "",
             });
+            
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked')
+            checked.forEach((input) => input.checked = false);
             alert(response.data.message);
         };
     } catch (error){ 
@@ -52,7 +68,7 @@ const AddBook = () => {
   };
   return (
     <div className='h-[100%] p-0 md:p-4'>
-        <h1 className='text-2xl md:text-4xl font-semibold text-zinc-500 mb-8'>
+        <h1 className='text-2xl md:text-4xl font-semibold text-zinc-500 mb-2'>
             Add Book
         </h1>
         <div className='p-6 bg-zinc-800 rounded'>
@@ -100,6 +116,26 @@ const AddBook = () => {
             </div>
             <div>
                 <label htmlFor="" className='text-zinc-400'>
+                    Genres
+                </label>
+                {genres && genres.map(
+                    (items, i) => (
+                        <div className='px-2' key={i}>
+                            <label className='flex gap-2'>
+                                <input 
+                                type="checkbox" 
+                                name="genre" 
+                                value={items} 
+                                id=""
+                                onClick={updateGenreArr} />
+                                {items}
+                            </label>                            
+                        </div>
+                    )
+                )}
+            </div>
+            <div>
+                <label htmlFor="" className='text-zinc-400'>
                     Price
                 </label>
                 <input 
@@ -126,12 +162,14 @@ const AddBook = () => {
                     onChange={change}
                 />
             </div>
-            <button
-                className='mt-4 px-3 bg-blue-500 text-white font-semibold py-2 rounded hover:bg-blue-600 transition-all duration-300'
-                onClick={submit}
-            >
-                Submit
-            </button>
+            <div className='flex items-center justify-center'>
+                <button
+                    className='mt-2 w-[50%] px-3 bg-blue-500 text-white font-semibold py-2 rounded-xl hover:bg-blue-600 transition-all duration-300'
+                    onClick={submit}
+                >
+                    Submit
+                </button>
+            </div>
         </div>
     </div>
   )

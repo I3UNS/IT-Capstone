@@ -16,6 +16,7 @@ router.post("/add-book", authenticateToken, async(req, res) => {
             url: req.body.url, 
             title: req.body.title,
             author: req.body.author,
+            genre: req.body.genre,
             price: req.body.price,
             desc: req.body.desc,
         });

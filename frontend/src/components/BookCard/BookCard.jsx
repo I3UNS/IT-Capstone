@@ -28,14 +28,14 @@ const BookCard = ({data, wishlist}) => {
                 <div className='rounded flex items-center justify-center'>
                     <img src={data.url} alt="/" className='h-[25vh] border-b-6 border-l-4 rounded border-emerald-600 object-cover'/>
                 </div>
-                <h2 className='mt-4 text-xl font-semibold'>{data.title}</h2>
-                <p className='mt-2 text-zinc-400 font-semibold'>{data.author}</p>
+                <h2 className='mt-4 text-l font-semibold'>{data.title}</h2>
+                <p className='mt-2 text-zinc-400 text-xs font-semibold'>{data.author}</p>
                 <p className='mt-2 text-zinc-400 font-semibold text-xl'>${data.price}</p>
             </div>
         </Link>
         {wishlist && (
           <button 
-            className='w-full bg-red-400 text-2xl px-4 py-2 rounded text-black hover:bg-white'
+            className='w-full bg-red-400 text-2xl mt-4 px-4 py-2 rounded text-black hover:bg-white'
             onClick={handleRemoveBook}
           >
             <GoBookmarkSlash className='w-full'/>
