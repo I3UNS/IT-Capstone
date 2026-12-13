@@ -95,7 +95,7 @@ router.post("/sign-in", async (req, res) => {
     } catch (error) {
         res
          .status(500)
-         .json({ message:"Internal server error" });
+         .json({ message:`Internal server error: ${error}` });
     }
 })
 

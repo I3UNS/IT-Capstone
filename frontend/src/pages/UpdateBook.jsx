@@ -3,10 +3,16 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom';
 
 const UpdateBook = () => {
+    const genres = [
+            "Action", "Adventure", "Drama", 
+            "Fantasy", "Thriller", "Romance", 
+            "Comedy", "Philosophy", "Others"
+        ];
     const [Book, setBook] = useState({
         url: "",
         title: "",
         author: "",
+        genre: [],
         price: "",
         desc: "",
     });
@@ -23,6 +29,12 @@ const UpdateBook = () => {
         const { name, value } = e.target;
         setBook({...Book, [name]: value});
     };
+
+    const updateGenreArr = (e) => {
+        const target = e.target;
+        const value = target.value;
+        Book.genre.push(value);
+    }
 
     const submit = async () => {
         try {
@@ -44,9 +56,14 @@ const UpdateBook = () => {
                     url: "",
                     title: "",
                     author: "",
+                    genre: [],
                     price: "",
                     desc: "",
                 });
+    
+                const checked = document.querySelectorAll('input[type="checkbox"]:checked')
+                checked.forEach((input) => input.checked = false);
+
                 alert(response.data.message);
                 navigate(`/book-details/${id}`);
             };
@@ -112,6 +129,26 @@ const UpdateBook = () => {
                     value={Book.author} 
                     onChange={change}
                 />
+            </div>
+            <div>
+                <label htmlFor="" className='text-zinc-400'>
+                    Genres
+                </label>
+                {genres && genres.map(
+                    (items, i) => (
+                        <div className='px-2' key={i}>
+                            <label className='flex gap-2 text-zinc-100'>
+                                <input 
+                                type="checkbox" 
+                                name="genre" 
+                                value={items} 
+                                id=""
+                                onClick={updateGenreArr} />
+                                {items}
+                            </label>                            
+                        </div>
+                    )
+                )}
             </div>
             <div>
                 <label htmlFor="" className='text-zinc-400'>
