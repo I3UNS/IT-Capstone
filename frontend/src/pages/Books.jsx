@@ -7,6 +7,10 @@ import { IoMdCheckmark } from "react-icons/io";
 
 const Books = () => {
   const [Book, setBook] = useState();
+  const [Genre, setGenre] = useState([]);
+  const [Author, setAuthor] = useState([]);
+
+  const [TestAuthor, setTestAuthor] = useState([]);
 
   useEffect(() => {
     const fetch = async() => {
@@ -14,15 +18,58 @@ const Books = () => {
         "http://localhost:3000/api/v1/get-all-books"
       );
       setBook(response.data.data);
-      console.log(response.data.data);
     };
     fetch();
   }, [])
 
 // URGENT: Functionality pending
-  const handleSelectedGenre = () => {};
-  const handleSelectedAuthors = () => {};
+  const handleSelectedGenres = (e) => {
+    if(Genre.includes(e.target.value)){
+      setGenre(prev => prev.filter(item => item != e.target.value));
+    } else {
+      setGenre(prev => [...prev, e.target.value]);
+    }
+  };
+
+  const handleSelectedAuthors = (e) => {
+    if(Author.includes(e.target.value)){
+      setAuthor(prev => prev.filter(item => item != e.target.value));
+    } else {
+      setAuthor(prev => [...prev, e.target.value]);
+    }
+  };
+
+  const applyFilter = () => {
+    let bookCopy = Book.slice();
+    
+    if(Genre.length > 0){
+      bookCopy = bookCopy.filter(item => 
+        item.genre.forEach(el => Genre.includes(el.genre))
+      );
+      console.log("GenreFilter: " + bookCopy);
+    }
+  }
+
+  const testGenre = () => {
+    let bookCopy = Book.slice();
+    let genreCopy = [];
+
+    bookCopy.forEach(element => {
+      // console.log(...element.genre);
+      genreCopy.push(...element.genre);
+    })
+    
+    for (const x of genreCopy) {
+      
+    }
+  }
+
   const handlePrices = () => {};
+
+  const resetFilters = (e) => {
+    const checked = document.querySelectorAll('input[type="checkbox"]:checked')
+    checked.forEach((input) => input.checked = false);  
+  };
   
   return (
     <div className='bg-zinc-900 h-full px-12 py-8'>
@@ -46,7 +93,8 @@ const Books = () => {
                       name="genre" 
                       value={items} 
                       id=""
-                      onClick="{}"/>
+                      onChange={handleSelectedGenres}
+                      onClick={applyFilter}/>
                       {items}
                   </label>                            
                 </div>
@@ -64,7 +112,7 @@ const Books = () => {
                       name="author" 
                       value={items.author} 
                       id=""
-                      onClick="{}"/>
+                      onClick={handleSelectedAuthors}/>
                       {items.author}
                   </label>                            
                 </div>
@@ -100,6 +148,15 @@ const Books = () => {
               </button>
             </div>
 
+            <button 
+              type="reset" 
+              className='px-4 py-2 mt-2 mb-4 text-gray-100 font-semibold w-[100%] bg-blue-600 rounded'
+              onClick={resetFilters}>Reset</button>
+
+              <button 
+              type="button" 
+              className='px-4 py-2 mt-2 mb-4 text-gray-100 font-semibold w-[100%] bg-blue-600 rounded'
+              onClick={testGenre}>Testing</button>
           </div>
 
         </div>
