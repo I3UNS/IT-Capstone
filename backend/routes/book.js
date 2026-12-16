@@ -61,7 +61,7 @@ router.delete("/delete-book", authenticateToken, async (req, res) => {
 
 
 //Show all books with filter, pagination and sorting
-router.get("/filter", async (req, res) => {
+router.get("/books", async (req, res) => {
     
     try {
         const page = Math.max(1, parseInt(req.query.page, 10) || 1);
@@ -79,13 +79,10 @@ router.get("/filter", async (req, res) => {
             filter.title = {$regex: req.query.search, $options: 'i'};
         }
 
-        console.log("Title: ", req.query.search);
-        console.log("Genre: ", req.query.Genre);
-        console.log("Author: ", req.query.Author);
-
         const sortFields = ['price', 'createdAt', 'name'];
         const sortBy = sortFields.includes(req.query.sortBy) ? req.query.sortBy : 'createdAt';
         const order = req.query.order === 'asc' ? 1 : -1;
+        const authMap = await Book.find().select('author -_id').lean();
 
         const [items, totalItems] = await Promise.all([
             Book.find(filter)
@@ -97,13 +94,13 @@ router.get("/filter", async (req, res) => {
 
         res.json({
             data: items,
+            authors: authMap,
             pagination: {
                 totalItems,
                 totalPages: Math.ceil(totalItems / limit),
                 currentPage: page,
                 limit
-            },
-            message: `Genre: ${filter.genre} --- Author: ${filter.author}`
+            }
         });
 
     } catch (error) {

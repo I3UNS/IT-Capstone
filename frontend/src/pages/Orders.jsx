@@ -26,8 +26,8 @@ const Orders = () => {
       setOrder(response.data.data);
     }
     fetch();
-  }, [Order])
-
+  }, [])
+  
   const handleStatusUpdate = (e) => {
     const { value } = e.target;
     setValue({ status: value });
@@ -75,8 +75,9 @@ const Orders = () => {
           </div>
         </div>
 
+
         {Order.map(
-          (items, i) => (
+          (items, i) => 
             <div className='bg-zinc-800 w-full rounded p-4 flex gap-2 hover:bg-zinc-900'>
               <div className='w-[3%]'>
                 <h1 className='text-center'>{i+1}</h1>
@@ -152,17 +153,15 @@ const Orders = () => {
                 <FaExternalLinkAlt />
               </button>
             </div>
-          )
-      )}
+        )}
 
-      {UserDivData && (
-        <UserDetails
-          UserDivData={UserDivData}
-          UserDiv={UserDiv}
-          setUserDiv={setUserDiv}
-        />
-      )}
-      
+        {UserDivData && (
+          <UserDetails
+            UserDivData={UserDivData}
+            UserDiv={UserDiv}
+            setUserDiv={setUserDiv}
+          />
+        )}
       </div>
     )}
     </>

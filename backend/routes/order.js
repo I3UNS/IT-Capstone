@@ -67,7 +67,7 @@ router.get("/get-all-orders", authenticateToken, async (req, res) => {
             data: userData,
         });
     } catch (error) {
-        return res.status(500).json({ message: "An error has occurred." });
+        return res.status(500).json({ message: `An error has occurred: ${error}` });
     }
 });
 //Update order status --> Admin
