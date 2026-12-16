@@ -182,24 +182,23 @@ const Books = () => {
                 </div>
             )}
           </div>
-
-          <div className='flex justify-evenly items-center mt-8'>
+        </div>
+      </div>
+        <div className='flex gap-6 items-center justify-center mt-8'>
           <button 
-            className='px-4 py-2 mt-2 mb-4 text-gray-100 font-semibold w-[35%] bg-blue-600 rounded hover:cursor-pointer hover:scale-105 transition-all duration-300s'
+            className='px-4 py-2 mt-2 mb-4 text-gray-100 font-semibold w-35 bg-blue-600 rounded hover:cursor-pointer hover:scale-105 transition-all duration-300s'
             disabled={page <= 1} 
             onClick={() => setPage((p) => p - 1)}>
               Previous
           </button>
           <span className='text-gray-400'>Page <span className='text-gray-200 font-semibold'>{page}</span> of {totalPages}</span>
           <button 
-            className='px-4 py-2 mt-2 mb-4 text-gray-100 font-semibold w-[35%] bg-blue-600 rounded hover:cursor-pointer hover:scale-105 transition-all duration-300s'
+            className='px-4 py-2 mt-2 mb-4 text-gray-100 font-semibold w-35 bg-blue-600 rounded hover:cursor-pointer hover:scale-105 transition-all duration-300s'
             disabled={page >= totalPages} 
             onClick={() => setPage((p) => p + 1)}>
               Next
           </button>
         </div>
-        </div>
-      </div>
     </div>
   )
 }
