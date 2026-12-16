@@ -18,6 +18,7 @@ import Settings from "./components/Profile/Settings";
 import Orders from "./pages/Orders";
 import AddBook from "./pages/AddBook";
 import UpdateBook from "./pages/UpdateBook";
+import TestBooks from "./pages/TestProd/TestBooks";
 
 const App = () => {
 
@@ -61,6 +62,8 @@ const App = () => {
         <Route path="/signup" element={<SignUp />} />
         <Route path="/updateBook/:id" element={<UpdateBook />} />
         <Route path="/book-details/:id" element={<BookDetails />} />
+
+        <Route path="/test" element={<TestBooks />} />
       </Routes>
       <Footer />
   </div>

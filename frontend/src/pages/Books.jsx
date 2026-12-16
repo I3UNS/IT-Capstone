@@ -58,10 +58,6 @@ const Books = () => {
       // console.log(...element.genre);
       genreCopy.push(...element.genre);
     })
-    
-    for (const x of genreCopy) {
-      
-    }
   }
 
   const handlePrices = () => {};

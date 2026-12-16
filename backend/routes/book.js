@@ -58,6 +58,72 @@ router.delete("/delete-book", authenticateToken, async (req, res) => {
         return res.status(500).json({ message: "An error has occurred." });
     }
 });
+
+
+//Show all books with filter, pagination and sorting
+router.get("/filter", async (req, res) => {
+    
+    try {
+        const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+        const limit = Math.max(1, parseInt(req.query.limit, 10) || 10);
+        const skip = (page - 1) * limit;
+
+        const filter = {};
+        if(req.query.Genre){
+            filter.genre = req.query.Genre;
+        }
+        if(req.query.Author){
+            filter.author = req.query.Author;
+        }
+        if(req.query.search){
+            filter.title = {$regex: req.query.search, $options: 'i'};
+        }
+
+        console.log("Title: ", req.query.search);
+        console.log("Genre: ", req.query.Genre);
+        console.log("Author: ", req.query.Author);
+
+        const sortFields = ['price', 'createdAt', 'name'];
+        const sortBy = sortFields.includes(req.query.sortBy) ? req.query.sortBy : 'createdAt';
+        const order = req.query.order === 'asc' ? 1 : -1;
+
+        const [items, totalItems] = await Promise.all([
+            Book.find(filter)
+            .sort({ [sortBy]: order })
+            .skip(skip)
+            .limit(limit),
+            Book.countDocuments(filter)
+        ])
+
+        res.json({
+            data: items,
+            pagination: {
+                totalItems,
+                totalPages: Math.ceil(totalItems / limit),
+                currentPage: page,
+                limit
+            },
+            message: `Genre: ${filter.genre} --- Author: ${filter.author}`
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: `Server error ${error}`
+        })
+    }
+
+    // try {
+    //     const books = await Book.find().sort({ createdAt: -1 });
+    //     return res.json({
+    //         status: `Success: ${genre}`,
+    //         data: books,
+    //     })
+    // } catch (error) {
+    //     return res.status(500).json({ message: `An error has occurred: ${error}` });
+    // }
+});
+
+
 //Show all books
 router.get("/get-all-books", async (req, res) => {
     try {
@@ -67,7 +133,7 @@ router.get("/get-all-books", async (req, res) => {
             data: books,
         })
     } catch (error) {
-        return res.status(500).json({ message: "An error has occurred" });
+        return res.status(500).json({ message: `An error has occurred: ${error}` });
     }
 });
 //Show recently added books
