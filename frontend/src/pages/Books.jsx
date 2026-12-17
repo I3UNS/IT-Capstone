@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import axios from 'axios'
 import Loader from '../components/Loader/Loader'
 import BookCard from '../components/BookCard/BookCard'
 
@@ -80,7 +79,7 @@ const Books = () => {
     }
   };
 
-  const resetFilters = (e) => {
+  const resetFilters = () => {
     Author.length = 0;
     Genre.length = 0;
     const checked = document.querySelectorAll('input[type="checkbox"]:checked')

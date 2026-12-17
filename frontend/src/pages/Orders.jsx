@@ -112,11 +112,11 @@ const Orders = () => {
                   </button>
                 </h1>
 
-                <div className={`${Option === i ? "flex" : "hidden"} flex mt-4`}>
+                <div className={`${Option === i ? "flex" : "hidden"} flex fit-contain mt-4`}>
                   <select 
                     name="status" 
                     id="" 
-                    className='bg-gray-800 p-2 rounded'
+                    className='bg-gray-800 p-2 rounded w-[75%] appearance-none'
                     onChange={handleStatusUpdate}
                     value={Value.status}>
                     {[
@@ -143,14 +143,15 @@ const Orders = () => {
                   </button>
                 </div>
               </div>
+              
               <button 
-                className='flex flex-col-reverse items-center gap-2 hover:cursor-pointer hover:text-blue-500 transition-all duration-300'
-                onClick={() => {
-                  setUserDiv("fixed");
-                  setUserDivData(items.user);
-                }}>
-                <h1>Details </h1>
-                <FaExternalLinkAlt />
+              className='flex flex-col-reverse items-center gap-2 hover:cursor-pointer hover:text-blue-500 transition-all duration-300'
+              onClick={() => {
+                setUserDiv("fixed");
+                setUserDivData(items.user);
+              }}>
+              <h1>Details </h1>
+              <FaExternalLinkAlt />
               </button>
             </div>
         )}
