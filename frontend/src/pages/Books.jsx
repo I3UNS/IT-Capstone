@@ -116,8 +116,7 @@ const Books = () => {
                       name="genre" 
                       value={items} 
                       id=""
-                      onChange={handleFilterChange(setGenre)}
-                      onClick={""}/>
+                      onChange={handleFilterChange(setGenre)}/>
                       {items}
                   </label>                            
                 </div>
