@@ -21,6 +21,7 @@ const BookDetails = () => {
         `http://localhost:3000/api/v1/get-book-by-id/${id}`
       );      
       setBook(response.data.data);
+      console.log(Book)
     };    
     fetch();
   }, []);
@@ -87,7 +88,7 @@ const BookDetails = () => {
                       <div className='flex flex-col gap-4 mb-[100%]'>
                         <button 
                           className='bg-white rounded-full text-3xl p-4 hover:text-green-600'
-                          onClick={() => {
+                          onClick={() =>{
                             handleWishlist;
                             handleTrackWishlistInteraction;
                           }}

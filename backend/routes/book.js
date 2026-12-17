@@ -129,12 +129,10 @@ router.get("/get-book-by-id/:id", async (req, res) => {
     try {
         const { id } = req.params;               
         const book = await Book.findById(id);
-        console.log(id, book);
         return res.json({
             status: "Success",
             data: book,
         });
-
     } catch (error) {
         return res.status(500).json({ message: "An error has occurred" });
     }
