@@ -25,6 +25,20 @@ const Cart = () => {
     fetch();
   }, [Cart]);
 
+  const handleTrackCartInteraction = async (bookId, type) => {
+    await fetch('/api/v1/track', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'applications/json'
+      },
+      body: JSON.stringify({
+        userId: user._id,
+        bookId,
+        type
+      })
+    });
+  };
+
   const deleteItem = async (bookid) => {
     const response = await axios.put(
       `http://localhost:3000/api/v1/delete-from-cart/${bookid}`,
@@ -136,7 +150,10 @@ const Cart = () => {
             <div className='w-[13%] mt-8'>
               <button 
                 className='bg-zinc-100 rounded p-4 flex justify-center w-full font-semibold hover:bg-zinc-300 transition-all duration-300'
-                onClick={placeOrder}
+                onClick={() => {
+                  placeOrder;
+                  handleTrackCartInteraction;
+                }}
               >
                 Place your order
               </button>

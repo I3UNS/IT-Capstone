@@ -8,6 +8,8 @@ import { useSelector } from 'react-redux';
 import { FaRegEdit } from "react-icons/fa";
 import { MdDeleteOutline } from "react-icons/md";
 
+// AddBook dummy image - https://thumbs.dreamstime.com/b/hard-cover-book-icon-vector-sign-symbol-isolated-white-background-logo-concept-your-web-mobile-app-design-134158951.jpg?w=768
+
 const BookDetails = () => {
     const { id } = useParams();    
     const navigate = useNavigate();
@@ -30,6 +32,21 @@ const BookDetails = () => {
     authorization: `Bearer ${localStorage.getItem("token")}`,
     bookid: id,
   };
+
+  const handleTrackWishlistInteraction = async (bookId, type) => {
+    await fetch('/api/v1/track', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'applications/json'
+      },
+      body: JSON.stringify({
+        userId: user._id,
+        bookId,
+        type
+      })
+    });
+  };
+
   const handleWishlist = async () => {
     const response = await axios.put(
       "http://localhost:3000/api/v1/add-book-to-wishlist", 
@@ -72,7 +89,10 @@ const BookDetails = () => {
                       <div className='flex flex-col gap-4 mb-[100%]'>
                         <button 
                           className='bg-white rounded-full text-3xl p-4 hover:text-green-600'
-                          onClick={handleWishlist}
+                          onClick={() => {
+                            handleWishlist;
+                            handleTrackWishlistInteraction;
+                          }}
                         >
                           <CiBookmark />
                         </button>

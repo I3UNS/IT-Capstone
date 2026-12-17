@@ -2,7 +2,7 @@ import React from 'react'
 
 const Recommender = () => {
 
-    
+  
 
   return (
     <div className='mt-8 px-4'>

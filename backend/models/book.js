@@ -27,8 +27,13 @@ const book = new mongoose.Schema({
         type: String,
         required: true,
     },
-  },
-  { timestamps: true}
+    tfidfVector: {
+        type: Map,
+        of: Number,
+        default: {}
+    }
+    },
+        { timestamps: true}
 );
 
 module.exports = mongoose.model("books", book);
