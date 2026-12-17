@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, Links } from "react-router-dom";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { useSelector } from "react-redux";
+import logo from "../../assets/logo.png"
 
 const Navbar = () => {
 
@@ -56,7 +57,7 @@ const Navbar = () => {
                 className="flex items-center">
                 <img 
                     className="h-20 me-4 invert"
-                    src="https://api.iconify.design/mdi:bookshelf.svg" 
+                    src={logo} 
                     alt="bookbazaar-logo"
                 />
                 <h1 className="text-2xl font-semibold">BookBazaar</h1>

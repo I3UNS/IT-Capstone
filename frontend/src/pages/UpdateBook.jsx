@@ -33,9 +33,22 @@ const UpdateBook = () => {
     const updateGenreArr = (e) => {
         const target = e.target;
         const value = target.value;
-        Book.genre.push(value);
-    }
+        const newGenre = Book.genre;
 
+        if(target.checked === true){
+            newGenre.push(value);
+            setBook((prev) => ({
+                ...prev,
+                genre: newGenre,
+            }));
+        } else {
+            setBook((prev) => ({
+                ...prev,
+                genre: newGenre.filter((item) => item != value),
+            }));
+        }
+    }
+    
     const submit = async () => {
         try {
             if(
@@ -140,7 +153,8 @@ const UpdateBook = () => {
                             <label className='flex gap-2 text-zinc-100'>
                                 <input 
                                 type="checkbox" 
-                                name="genre" 
+                                name="genre"
+                                checked={Book.genre.includes(items)? true: false} 
                                 value={items} 
                                 id=""
                                 onClick={updateGenreArr} />

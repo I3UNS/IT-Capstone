@@ -26,8 +26,8 @@ const Orders = () => {
       setOrder(response.data.data);
     }
     fetch();
-  }, [Order])
-
+  }, [])
+  
   const handleStatusUpdate = (e) => {
     const { value } = e.target;
     setValue({ status: value });
@@ -75,8 +75,9 @@ const Orders = () => {
           </div>
         </div>
 
+
         {Order.map(
-          (items, i) => (
+          (items, i) => 
             <div className='bg-zinc-800 w-full rounded p-4 flex gap-2 hover:bg-zinc-900'>
               <div className='w-[3%]'>
                 <h1 className='text-center'>{i+1}</h1>
@@ -111,11 +112,11 @@ const Orders = () => {
                   </button>
                 </h1>
 
-                <div className={`${Option === i ? "flex" : "hidden"} flex mt-4`}>
+                <div className={`${Option === i ? "flex" : "hidden"} flex fit-contain mt-4`}>
                   <select 
                     name="status" 
                     id="" 
-                    className='bg-gray-800 p-2 rounded'
+                    className='bg-gray-800 p-2 rounded w-[75%] appearance-none'
                     onChange={handleStatusUpdate}
                     value={Value.status}>
                     {[
@@ -142,27 +143,26 @@ const Orders = () => {
                   </button>
                 </div>
               </div>
+              
               <button 
-                className='flex flex-col-reverse items-center gap-2 hover:cursor-pointer hover:text-blue-500 transition-all duration-300'
-                onClick={() => {
-                  setUserDiv("fixed");
-                  setUserDivData(items.user);
-                }}>
-                <h1>Details </h1>
-                <FaExternalLinkAlt />
+              className='flex flex-col-reverse items-center gap-2 hover:cursor-pointer hover:text-blue-500 transition-all duration-300'
+              onClick={() => {
+                setUserDiv("fixed");
+                setUserDivData(items.user);
+              }}>
+              <h1>Details </h1>
+              <FaExternalLinkAlt />
               </button>
             </div>
-          )
-      )}
+        )}
 
-      {UserDivData && (
-        <UserDetails
-          UserDivData={UserDivData}
-          UserDiv={UserDiv}
-          setUserDiv={setUserDiv}
-        />
-      )}
-      
+        {UserDivData && (
+          <UserDetails
+            UserDivData={UserDivData}
+            UserDiv={UserDiv}
+            setUserDiv={setUserDiv}
+          />
+        )}
       </div>
     )}
     </>

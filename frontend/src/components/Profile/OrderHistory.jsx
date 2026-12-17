@@ -4,7 +4,6 @@ import Loader from '../Loader/Loader';
 import { Link } from 'react-router-dom';
 
 const OrderHistory = () => {
-  
   const [History, setHistory] = useState()
   const headers = { 
     id: localStorage.getItem("id"),
@@ -22,7 +21,6 @@ const OrderHistory = () => {
     fetch();
   }, [])
   
-  // console.log(History);
   return (
     <>
      {!History && (
@@ -41,7 +39,8 @@ const OrderHistory = () => {
       </div>
      )}
 
-     {History && History.length > 0 && (
+     {History && History.length > 0 && 
+     (
       <div className='h-[100%] p-0 md:p-4 text-zinc-100'>
           <h1 className='text-3xl md:text-5xl font-semibold text-zinc-500 mb-8'>
             Your Order History
@@ -67,8 +66,7 @@ const OrderHistory = () => {
             </div>
           </div>
 
-        {History.map(
-          (items, i) => 
+        {History && History.map((items, i) => 
           <div className='bg-zinc-800 w-full rounded py-2 px-4 flex gap-4 hover:bg-zinc-900 hover:cursor-pointer'>
             <div className='w-[3%]'>
               <h1 className='text-center'>{i + 1}</h1>
@@ -104,7 +102,7 @@ const OrderHistory = () => {
           </div>
         )}
       </div>
-    )}
+      )}
     </>
   )
 }

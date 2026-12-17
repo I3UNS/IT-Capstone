@@ -48,10 +48,6 @@ const BookDetails = () => {
     navigate("/books");
   };
 
-  const handleUpdate = async () => {
-    
-  };
-
   const handleDelete = async () => {
     const response = await axios.delete(
       "http://localhost:3000/api/v1/delete-book",
