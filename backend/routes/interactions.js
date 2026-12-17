@@ -3,6 +3,7 @@ const router = require('router');
 const Interaction = require('../models/interactions');
 const { getRecommendations } = require('../services/recommender');
 
+// Updates the TF-IDF and cosine similarity calculation based on user interactions
 router.post('/track-interactions', async (req, res) => {
     try {
         const { userId, bookId, type } = req.body;
@@ -19,6 +20,7 @@ router.post('/track-interactions', async (req, res) => {
     };
 });
 
+// Loads in the recommendations for the recommender component
 router.get('/recommendations/:userId', async (req, res) => {
     try {
         const recommendations = await getRecommendations(req.params.userId);

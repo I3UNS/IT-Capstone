@@ -15,6 +15,12 @@ const Books = () => {
   const [sortBy, setSortBy] = useState('createdAt');
   const [order, setOrder] = useState('desc');
 
+  const genres = [
+                "Action", "Adventure", "Drama", 
+                "Fantasy", "Thriller", "Romance", 
+                "Comedy", "Philosophy", "Others"
+  ];
+
   useEffect(() => {
       const controller = new AbortController();
       async function fetchBooks() {
@@ -104,11 +110,7 @@ const Books = () => {
           <div className='py-4'>
             <h2 className='underline font-semibold mb-2'>Genres</h2>
             <div className='overflow-y-scroll h-64 p-4'>
-              {[
-                "Action", "Adventure", "Drama", 
-                "Fantasy", "Thriller", "Romance", 
-                "Comedy", "Philosophy", "Others"
-                ].map((items, i) => (
+              {genres.map((items, i) => (
                 <div className='px-2' key={i}>
                   <label className='flex gap-2'>
                       <input 

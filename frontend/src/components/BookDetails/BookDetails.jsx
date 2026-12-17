@@ -8,8 +8,6 @@ import { useSelector } from 'react-redux';
 import { FaRegEdit } from "react-icons/fa";
 import { MdDeleteOutline } from "react-icons/md";
 
-// AddBook dummy image - https://thumbs.dreamstime.com/b/hard-cover-book-icon-vector-sign-symbol-isolated-white-background-logo-concept-your-web-mobile-app-design-134158951.jpg?w=768
-
 const BookDetails = () => {
     const { id } = useParams();    
     const navigate = useNavigate();
