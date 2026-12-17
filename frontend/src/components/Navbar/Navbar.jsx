@@ -44,7 +44,7 @@ const Navbar = () => {
         links.splice(-1,1)        
     }
     if(isUserLoggedIn === true && role === "admin"){
-        links.splice(-2,1)        
+        links.splice(3,2)        
     }
     
     const [MobileNav, setMobileNav] = useState("hidden");

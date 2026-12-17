@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import Loader from '../components/Loader/Loader'
 import BookCard from '../components/BookCard/BookCard'
+import emptybox from '../assets/emptybox.png'
 
 const Books = () => {
   const [Book, setBook] = useState();
@@ -37,7 +38,7 @@ const Books = () => {
           .then((res) => res.json())
           .then((data) => {
             setBook(data.data);
-            setTotalPages(data.pagination.totalPages);
+            setTotalPages(data.pagination.totalPages > 0? data.pagination.totalPages : 1);
             setAuthorMap(data.authors);
           })
         } catch (error) {
@@ -87,11 +88,10 @@ const Books = () => {
   };
   
   return (
-    <div className='grid gap-4 bg-zinc-900 justify-evenly h-full px-12 py-8'>
-      <h4 className='text-zinc-300 font-semibold m-6 text-3xl'>Books</h4>
-      <div className='gap-10 flex justify-evenly'>
+    <div className='grid gap-4 bg-zinc-900 h-full px-12 py-8'>
+      <div className='flex gap-4 mt-10 justify-around'>
         <div className='flex flex-col gap-2 h-screen text-zinc-200 text-xl bg-zinc-800 px-8 py-4 rounded'>
-          <div className='bg-white p-2 z-2 rounded-xl'>
+          <div className='bg-white p-2 z-2 mt-6 rounded-xl'>
                   <input 
                       className='text-black text-ls p-2 w-[100%] outline-none rounded-xl'
                       type="text"
@@ -151,7 +151,7 @@ const Books = () => {
           <div className='flex items-center justify-center my-8'>
             <Loader />{" "}
           </div>
-        )} 
+        )}
 
         <div className='flex flex-col'>
           <div className='flex justify-end gap-10 text-gray-300 mb-4'>
@@ -171,6 +171,16 @@ const Books = () => {
                 </div>
             </button>
           </div>
+
+          {Book && Book.length === 0 && (
+            <div className='flex flex-col mt-40 items-center justify-center text-white font-semibold text-3xl'>
+              <h1>Library is empty</h1>
+              <img 
+                className='scale-[30%] -mt-30'
+                src={emptybox} 
+                alt="empty box" />
+            </div>
+          )} 
 
           <div className='grid grid-cols-1 w-[100%] sm:grid-cols-3 md:grid-cols-4 gap-4'>
             {Book && Book.map(

@@ -84,7 +84,7 @@ router.get("/books", async (req, res) => {
         const sortBy = sortFields.includes(req.query.sortBy) ? req.query.sortBy : 'createdAt';
         const order = req.query.order === 'asc' ? 1 : -1;
         const authMap = await Book.find().select('author -_id').lean();
-
+        
         const [items, totalItems] = await Promise.all([
             Book.find(filter)
             .sort({ [sortBy]: order })
@@ -92,48 +92,26 @@ router.get("/books", async (req, res) => {
             .limit(limit),
             Book.countDocuments(filter)
         ])
+        
+        const currTotalPages = Math.ceil(totalItems / limit);
 
         res.json({
             data: items,
             authors: authMap,
             pagination: {
                 totalItems,
-                totalPages: Math.ceil(totalItems / limit),
+                totalPages: currTotalPages,
                 currentPage: page,
                 limit
             }
         });
-
     } catch (error) {
         res.status(500).json({
             message: `Server error ${error}`
         })
     }
-
-    // try {
-    //     const books = await Book.find().sort({ createdAt: -1 });
-    //     return res.json({
-    //         status: `Success: ${genre}`,
-    //         data: books,
-    //     })
-    // } catch (error) {
-    //     return res.status(500).json({ message: `An error has occurred: ${error}` });
-    // }
 });
 
-
-//Show all books
-router.get("/get-all-books", async (req, res) => {
-    try {
-        const books = await Book.find().sort({ createdAt: -1 });
-        return res.json({
-            status: "Success",
-            data: books,
-        })
-    } catch (error) {
-        return res.status(500).json({ message: `An error has occurred: ${error}` });
-    }
-});
 //Show recently added books
 router.get("/get-recent-books", async (req, res) => {
     try {
