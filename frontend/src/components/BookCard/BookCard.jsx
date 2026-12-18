@@ -22,7 +22,7 @@ const BookCard = ({data, wishlist}) => {
   }
 
   return (
-    <div className='bg-zinc-800 rounded p-4 flex flex-col'>
+    <div className='bg-zinc-800 rounded p-4 flex flex-col hover:bg-zinc-700 transition-all duration-300'>
         <Link to={`/book-details/${data._id}`}>
             <div className='text-white h-[40vh] max-h-[65vh]'>
                 <div className='rounded flex items-center justify-center'>

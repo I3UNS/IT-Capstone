@@ -8,12 +8,12 @@ const interactionSchema = new mongoose.Schema({
     },
     bookId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Book', 
+        ref: 'books', 
         required: true
     },
     type: {
         type: String,
-        enum: ['wishlist', 'purchase'], 
+        enum: ['wishlist', 'purchased'], 
         required: true
     },
     weight: {

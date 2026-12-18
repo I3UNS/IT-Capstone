@@ -20,6 +20,7 @@ const Books = require("./routes/book");
 const Wishlists = require("./routes/wishlists");
 const Cart = require("./routes/cart");
 const Orders = require("./routes/order");
+const Interactions = require('./routes/interactions');
 
 app.use(cors());
 app.use(express.json());
@@ -30,6 +31,7 @@ app.use("/api/v1", Books);
 app.use("/api/v1", Wishlists);
 app.use("/api/v1", Cart);
 app.use("/api/v1", Orders);
+app.use("/api/v1", Interactions);
 
 //Creating Port
 app.listen(process.env.PORT, () => {

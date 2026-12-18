@@ -21,7 +21,6 @@ const BookDetails = () => {
         `http://localhost:3000/api/v1/get-book-by-id/${id}`
       );      
       setBook(response.data.data);
-      console.log(Book)
     };    
     fetch();
   }, []);
@@ -33,17 +32,22 @@ const BookDetails = () => {
   };
 
   const handleTrackWishlistInteraction = async (bookId, type) => {
-    await fetch('/api/v1/track', {
+    const res = await fetch("http://localhost:3000/api/v1/track-interactions", {
       method: 'POST',
       headers: {
-        'Content-Type': 'applications/json'
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        userId: user._id,
-        bookId,
-        type
+        userId: headers.id,
+        bookId: headers.bookid,
+        type: 'wishlist'
       })
     });
+
+    if(!res.ok){
+            const errText = await res.text();
+            throw new Error(`HTTP ${res.status}: ${errText || res.statusText}`)
+        }
   };
 
   const handleWishlist = async () => {
@@ -89,8 +93,8 @@ const BookDetails = () => {
                         <button 
                           className='bg-white rounded-full text-3xl p-4 hover:text-green-600'
                           onClick={() =>{
-                            handleWishlist;
-                            handleTrackWishlistInteraction;
+                            handleWishlist();
+                            handleTrackWishlistInteraction();
                           }}
                         >
                           <CiBookmark />

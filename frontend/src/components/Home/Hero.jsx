@@ -5,7 +5,7 @@ const Hero = () => {
   return (
     <div className="h-screen md:h-[75vh] flex flex-col md:flex-row items-center justify-center">
         <div className="w-full mb-12 md:mb-0 lg:w-3/6 flex flex-col items-center lg:items-start justify-center">
-            <h1 className="text-4xl lg:text-6xl font-semibold text-yellow-100 text-center lg:text-left">
+            <h1 className="text-4xl lg:text-6xl font-semibold text-zinc-100 text-center lg:text-left">
                 Your Favorite Books <br /> All In One Place
             </h1>
             <p className="mt-4 text-xl text-zinc-300 text-center lg:text-start">
@@ -14,7 +14,7 @@ const Hero = () => {
             <div className='mt-8'>
                 <Link
                     to="/books" 
-                    className="text-yellow-100 text-xl lg:text-2xl font-semibold border border-yellow-100 px-10 py-4 hover:bg-zinc-800 rounded-full">Browse Books
+                    className="text-zinc-100 text-xl lg:text-2xl font-semibold border border-zinc-100 px-10 py-4 hover:bg-zinc-800 transition-all duration-300 rounded-full">Browse Books
                 </Link>
             </div>
         </div>

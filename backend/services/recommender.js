@@ -42,7 +42,7 @@ function cosineSimilarity(vecA, vecB) {
 };
 
 // Generate Recommendations for a User
-async function getRecommendations(userId, limit = 5) {
+async function getRecommendations(userId, limit = 4) {
     const interactions = await Interaction.find({ userId }).populate('bookId');
     if(!interactions.length) return [];
 

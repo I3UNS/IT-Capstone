@@ -1,18 +1,25 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import Loader from '../Loader/Loader'
+import axios from 'axios';
+import BookCard from '../BookCard/BookCard';
 
-const Recommender = ({ userId }) => {
+
+const Recommender = () => {
   const [Recommendations, setRecommendations] = useState([]);
 
   const fetchRecommendations = useCallback(async () => {
-    if(!userId) return;
-
     try {
-      const response = await fetch(`/api/v1/recommendations/${userId}`);
-      const data = await response.json();
+      const response = await axios.get(`http://localhost:3000/api/v1/recommendations`, {
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          id: localStorage.getItem("id"),
+          authorization: `Bearer ${localStorage.getItem("token")}`,
+        }
+      });
 
-      console.log(data);
-      setRecommendations(data);
+      setRecommendations(response.data.recommendations);
+
     } catch (error) {
       console.log(`Error: ${error.message} - ${error}`)
     }
@@ -23,16 +30,13 @@ const Recommender = ({ userId }) => {
   }, [fetchRecommendations]);
 
   // When there's no user interactions or recommendations, the recommender div will be hidden
-  if(!userId) return null;
-  if(Recommendations.length === 0) return null;
+  if(!Recommendations) return null;
 
   return (
     <div className='mt-8 px-4'>
-      <h4 className='text-3xl text-yellow-100'>Recommendations</h4>
+      <h4 className='text-3xl text-zinc-100'>Recommendations</h4>
       {!Recommendations && (
-        <div className='flex items-center justify-center my-8'>
-          <Loader />{" "}
-        </div>
+        <div className='hidden'></div>
       )}
       <div className='my-8 grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 gap-4'>
         {Recommendations && Recommendations.map(

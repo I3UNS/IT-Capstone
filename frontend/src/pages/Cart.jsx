@@ -26,17 +26,26 @@ const Cart = () => {
   }, [Cart]);
 
   const handleTrackCartInteraction = async (bookId, type) => {
-    await fetch('/api/v1/track', {
+
+    const mappedIds = Cart.map((items) => items._id);
+
+    const res = await fetch("http://localhost:3000/api/v1/track-interactions", {
       method: 'POST',
       headers: {
-        'Content-Type': 'applications/json'
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        userId: user._id,
-        bookId,
-        type
+        userId: headers.id,
+        bookId: mappedIds,
+        type: 'purchased'
       })
-    });
+    }
+  );
+
+    if(!res.ok){
+            const errText = await res.text();
+            throw new Error(`HTTP ${res.status}: ${errText || res.statusText}`)
+        }
   };
 
   const deleteItem = async (bookid) => {
@@ -60,6 +69,8 @@ const Cart = () => {
   }, [Cart])
 
   const placeOrder = async () => {
+    await handleTrackCartInteraction();
+    console.log("Success")
     try {
       const response = await axios.post(
       "http://localhost:3000/api/v1/place-order",
@@ -150,10 +161,7 @@ const Cart = () => {
             <div className='w-[13%] mt-8'>
               <button 
                 className='bg-zinc-100 rounded p-4 flex justify-center w-full font-semibold hover:bg-zinc-300 transition-all duration-300'
-                onClick={() => {
-                  placeOrder;
-                  handleTrackCartInteraction;
-                }}
+                onClick={placeOrder}
               >
                 Place your order
               </button>

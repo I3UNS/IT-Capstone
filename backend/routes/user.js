@@ -64,7 +64,7 @@ router.post("/sign-up", async (req, res) => {
 //Sign In
 router.post("/sign-in", async (req, res) => {
     try {
-        const {username, password} = req.body;
+        const {_id, username, password} = req.body;
 
         const existingUser = await User.findOne({ username });
         if(!existingUser)
@@ -75,7 +75,7 @@ router.post("/sign-in", async (req, res) => {
         await bcrypt.compare(password, existingUser.password, (err, data) => {
             if(data){
                 const authClaims = [
-                    { name: existingUser.username }, { role: existingUser.role }
+                    {id: existingUser._id}, { name: existingUser.username }, { role: existingUser.role }
                 ]
                 const token = jwt.sign({ authClaims }, "BookBazaar", {
                     expiresIn: "30d",
