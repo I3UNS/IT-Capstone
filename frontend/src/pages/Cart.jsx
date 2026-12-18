@@ -3,6 +3,7 @@ import Loader from '../components/Loader/Loader'
 import { AiFillDelete } from "react-icons/ai";
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import emptyBox from '../assets/emptybox.png';
 
 const Cart = () => {
 
@@ -94,10 +95,11 @@ const Cart = () => {
       )}
       {Cart && Cart.length === 0 && (
         <div className='h-screen bg-zinc-900'>
-          <div className='h-[100%] flex items-center justify-center flex-col'>
+          <div className='h-full flex items-center justify-center flex-col'>
             <h1 className='text-5xl lg:text-6xl font-semibold text-zinc-400'>
               Empty Cart
             </h1>
+              <img src={emptyBox} alt="empty box" className='scale-[50%] brightness-[50%]'/>
           </div>
         </div>
       )}

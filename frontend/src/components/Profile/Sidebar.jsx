@@ -12,7 +12,7 @@ const Sidebar = ({ data }) => {
   const role = useSelector((state) => state.auth.role );
       
   return (
-    <div className='bg-zinc-800 p-4 rounded flex flex-col items-center justify-between h-[100%]'>
+    <div className='bg-zinc-800 p-4 rounded flex flex-col items-center justify-around h-[100%]'>
         <div className='flex flex-col items-center justify-center'>
 
             {/* 

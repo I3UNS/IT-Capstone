@@ -58,7 +58,7 @@ const Books = () => {
       return () => {
         controller.abort();
       }
-    }, [page, search, Genre, Author, sortBy, order]);
+    }, [page, search, Genre, Author, AuthorMap, sortBy, order]);
 
   const handleFilterChange = (setter) => (e) => {
     if(setter === setGenre){
@@ -94,10 +94,10 @@ const Books = () => {
   };
   
   return (
-    <div className='grid gap-4 bg-zinc-900 h-full px-12 py-8'>
-      <div className='flex gap-4 mt-10 justify-around'>
-        <div className='flex flex-col gap-2 h-screen text-zinc-200 text-xl bg-zinc-800 px-8 py-4 rounded'>
-          <div className='bg-white p-2 z-2 mt-6 rounded-xl'>
+    <div className='grid gap-4 bg-zinc-900 justify-around w-full px-12 py-8'>
+      <div className='flex gap-20 mt-10 justify-between'>
+        <div className='flex flex-col gap-2 h-screen text-zinc-200 text-xl bg-zinc-800 px-12 py-6 rounded'>
+          <div className='bg-zinc-400 p-2 z-2 mt-6 rounded-xl'>
                   <input 
                       className='text-black text-ls p-2 w-[100%] outline-none rounded-xl'
                       type="text"
@@ -108,11 +108,11 @@ const Books = () => {
               </div>
 
           <div className='py-4'>
-            <h2 className='underline font-semibold mb-2'>Genres</h2>
-            <div className='overflow-y-scroll h-64 p-4'>
+            <h2 className='underline font-semibold mb-4'>Genres</h2>
+            <div className='overflow-y-scroll bg-zinc-900 rounded h-64 p-4'>
               {genres.map((items, i) => (
                 <div className='px-2' key={i}>
-                  <label className='flex gap-2'>
+                  <label className='flex gap-2 hover:cursor-pointer hover:text-blue-400'>
                       <input 
                       type="checkbox" 
                       name="genre" 
@@ -124,12 +124,12 @@ const Books = () => {
                 </div>
             ))}
             </div>
-            <h2 className='underline font-semibold mb-2 mt-6'>Authors</h2>
-            <div className='overflow-y-scroll h-64 p-4'>
+            <h2 className='underline font-semibold mb-4 mt-6'>Authors</h2>
+            <div className='overflow-y-scroll bg-zinc-900 rounded h-64 p-4'>
               {AuthorMap && AuthorMap.map(
                 (items, i) =>
                 <div className='px-2' key={i}>
-                  <label className='flex gap-2'>
+                  <label className='flex gap-2 hover:cursor-pointer hover:text-blue-400'>
                       <input 
                       type="checkbox" 
                       name="author" 
@@ -144,7 +144,7 @@ const Books = () => {
 
             <button 
               type="reset" 
-              className='px-4 py-2 mt-2 mb-4 text-gray-100 font-semibold w-[100%] bg-blue-600 rounded'
+              className='px-4 py-2 mt-10 text-gray-100 font-semibold w-[100%] bg-blue-600 hover:cursor-pointer hover:text-red-600 hover:bg-zinc-400 hover:scale-[105%] transition-all duration-300 rounded'
               onClick={resetFilters}>Reset</button>
           </div>
 
@@ -158,7 +158,7 @@ const Books = () => {
         <div className='flex flex-col'>
           <div className='flex justify-end gap-10 text-gray-300 mb-4'>
             <select
-              className='bg-zinc-800 px-6 py-2 rounded appearance-none hover:cursor-pointer' 
+              className='bg-zinc-800 px-6 py-2 rounded appearance-none outline-2 outline-zinc-600 hover:outline-zinc-200 hover:cursor-pointer transition-all duration-300' 
               value={sortBy} 
               onChange={(e) => setSortBy(e.target.value)}>
                 <option value="createdAt">Latest</option>
@@ -166,7 +166,7 @@ const Books = () => {
                 {/* <option value="name">Title</option> */}
             </select>
             <button 
-              className='bg-zinc-800 px-6 py-2 rounded hover:cursor-pointer'
+              className='bg-zinc-800 px-6 py-2 rounded outline-2 outline-zinc-600 hover:outline-zinc-200 hover:cursor-pointer transition-all duration-300'
               onClick={() => setOrder(order === "asc" ? "desc" : "asc")}>
                 <div className='flex items-center gap-4'>
                 {order === 'asc' ? "Asc" : "Desc"} <p className='text-2xl'>⇅</p>
@@ -178,7 +178,7 @@ const Books = () => {
             <div className='flex flex-col mt-40 items-center justify-center text-white font-semibold text-3xl'>
               <h1>Library is empty</h1>
               <img 
-                className='scale-[30%] -mt-30'
+                className='scale-[30%] -mt-30 brightness-[50%]'
                 src={emptybox} 
                 alt="empty box" />
             </div>

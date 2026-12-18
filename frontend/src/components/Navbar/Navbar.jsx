@@ -51,16 +51,16 @@ const Navbar = () => {
 
     return (
         <>
-            <nav className="z-50 relative flex items-center justify-between bg-zinc-800 text-white px-8 py-4">
+            <nav className="z-50 relative flex items-center font-semibold tracking-wider justify-between bg-zinc-800 text-white px-8 py-4">
             <Link 
                 to="/" 
-                className="flex items-center">
+                className="flex items-center gap-2">
                 <img 
                     className="h-20 me-4 invert"
                     src={logo} 
                     alt="bookbazaar-logo"
                 />
-                <h1 className="text-2xl font-semibold">BookBazaar</h1>
+                <h1 className="text-2xl mt-4 font-semibold">BookBazaar</h1>
             </Link>
             <div className="block md:flex gap-4 items-center nav-links-bookbazaar">
                 <div className="hidden md:flex gap-4">
@@ -69,7 +69,7 @@ const Navbar = () => {
                             {items.title === "Profile" || items.title === "Admin Profile" ? (
                                 <Link 
                                     to={items.link}
-                                    className="px-4 py-1 border border-blue-500 rounded hover:bg-white hover:text-zinc-800 transition-all duration-300" 
+                                    className="px-4 py-1 border border-blue-500 rounded hover:bg-blue-600 transition-all duration-300" 
                                     key = {i}
                                 >
                                     {items.title}{" "} 
