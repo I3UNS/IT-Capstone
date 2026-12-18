@@ -82,16 +82,16 @@ const BookDetails = () => {
         {Book && (
             <div className='px-6 h-screen md:px-12 py-8 bg-zinc-900 flex flex-col md:flex-row items-center justify-center gap-8'>
                 <div className='w-full lg:w-[30%]'>
-                  <div className='bg-zinc-800 p-12 rounded gap-16 flex items-center justify-around'>
+                  <div className='bg-zinc-800 p-12 rounded gap-16 flex items-center justify-around rounded-2xl'>
                     <img 
                       src={Book.url} 
                       alt="/" 
-                      className='h-[30vh] lg:h-[50vh] brightness-[70%] rounded'
+                      className='h-[30vh] lg:h-[50vh] brightness-[70%] rounded-xl'
                     />
                     {isUserLoggedIn === true && role ==="user" && (
-                      <div className='flex flex-col gap-4 mb-[100%]'>
+                      <div className='flex flex-col gap-4 mb-[70%] -mr-30'>
                         <button 
-                          className='bg-white rounded-full text-3xl p-4 hover:text-green-600'
+                          className='bg-zinc-200 rounded-full text-3xl p-4 hover:text-blue-600 hover:scale-[110%] transition-all duration-300'
                           onClick={() =>{
                             handleWishlist();
                             handleTrackWishlistInteraction();
@@ -100,7 +100,7 @@ const BookDetails = () => {
                           <CiBookmark />
                         </button>
                         <button 
-                          className='group bg-white rounded-full text-3xl p-4 hover:text-green-600 mt-4'
+                          className='bg-zinc-200 rounded-full text-3xl p-4 hover:text-blue-600 hover:scale-[110%] transition-all duration-300'
                           onClick={handleCart}
                         >
                           <FaCartShopping /> 
@@ -109,14 +109,14 @@ const BookDetails = () => {
                     )}
 
                     {isUserLoggedIn === true && role ==="admin" && (
-                      <div className='flex flex-col gap-4 mb-[100%]'>
+                      <div className='flex flex-col gap-4 mb-[70%] -mr-30'>
                         <Link
                           to={`/updateBook/${id}`} 
-                          className='bg-white rounded-full text-3xl p-4 hover:text-green-600'>
+                          className='bg-zinc-200 rounded-full text-3xl p-4 hover:text-blue-600 hover:scale-[110%] transition-all duration-300'>
                           <FaRegEdit />
                         </Link>
                         <button 
-                          className='group bg-white rounded-full text-3xl p-4 hover:text-green-600 mt-4'
+                          className='bg-zinc-200 rounded-full text-3xl p-4 hover:text-blue-600 hover:scale-[110%] transition-all duration-300 mt-4'
                           onClick={handleDelete}>
                           <MdDeleteOutline /> 
                         </button>

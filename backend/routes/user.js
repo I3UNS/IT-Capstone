@@ -110,17 +110,19 @@ router.get("/get-user-information", authenticateToken, async (req, res) => {
     };
 });
 
-/*Update address
-
-router.put("/update-address", authenticateToken, async (req, res) => {
+router.put("/update-user-information", authenticateToken, async (req, res) => {
     try {
         const {id} = req.headers;
-        const {address} = req.body;
-        await User.findByIdAndUpdate(id, { address: address });
-        return res.status(200).json({ message: "Address updated successfully"});
+        const { username, email } = req.body;
+
+        await User.findByIdAndUpdate(id, { 
+            username: username,
+            email: email
+         });
+        return res.status(200).json({ message: "User information updated successfully"});
     } catch (error) {
         res.status(500).json({ message: "Internal server error" });
     };
 })
-*/
+
 module.exports = router;

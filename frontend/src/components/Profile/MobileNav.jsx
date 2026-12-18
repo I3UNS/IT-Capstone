@@ -24,12 +24,12 @@ const MobileNav = () => {
         >
             Order History
         </Link>
-        <Link
+        {/* <Link
             to="/profile/settings"
             className="text-zinc-100 font-semibold w-full  text-center hover:bg-zinc-900 rounded transition-all duration-300"
         >
             Settings
-        </Link>
+        </Link> */}
     </div>
         )}
 
@@ -47,12 +47,12 @@ const MobileNav = () => {
         >
             Add Book
         </Link>
-        <Link
+        {/* <Link
             to="/profile/settings"
             className="text-zinc-100 font-semibold w-full  text-center hover:bg-zinc-900 rounded transition-all duration-300"
         >
             Settings
-        </Link>
+        </Link> */}
     </div>
         )}
     </>

@@ -27,7 +27,7 @@ const Books = () => {
         try {
           const params = new URLSearchParams({
             page,
-            limit: 10,
+            limit: 8,
             sortBy,
             order,
             ...(search && { search }),
@@ -73,10 +73,10 @@ const Books = () => {
 
   const handleSelectedGenres = (val) => {    
     if(Genre.includes(val)){
-      setGenre(prev => prev.filter(item => item != val));
+     setGenre(prev => prev.filter(item => item != val));
     } else {
-      setGenre(prev => [...prev, val]);
-    }   
+     setGenre(prev => [...prev, val]);
+    }
   };
 
   const handleSelectedAuthors = (val) => {
@@ -119,7 +119,7 @@ const Books = () => {
                       name="genre" 
                       value={items} 
                       id=""
-                      onChange={handleFilterChange(setGenre)}/>
+                      onClick={handleFilterChange(setGenre)}/>
                       {items}
                   </label>                            
                 </div>
