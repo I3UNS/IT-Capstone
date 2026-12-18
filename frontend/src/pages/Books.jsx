@@ -63,9 +63,10 @@ const Books = () => {
   const handleFilterChange = (setter) => (e) => {
     if(setter === setGenre){
       handleSelectedGenres(e.target.value)
-    }
-    if(setter === setAuthor){
+    } else if (setter === setAuthor){
       handleSelectedAuthors(e.target.value)
+    } else {
+      setter(e.target.value);
     }
     setPage(1);
   }

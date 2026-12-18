@@ -86,7 +86,7 @@ const BookDetails = () => {
                     <img 
                       src={Book.url} 
                       alt="/" 
-                      className='h-[30vh] lg:h-[50vh] rounded'
+                      className='h-[30vh] lg:h-[50vh] brightness-[70%] rounded'
                     />
                     {isUserLoggedIn === true && role ==="user" && (
                       <div className='flex flex-col gap-4 mb-[100%]'>
