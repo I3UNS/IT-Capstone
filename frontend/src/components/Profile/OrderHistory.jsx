@@ -32,7 +32,7 @@ const OrderHistory = () => {
      {History && History.length === 0 && (
       <div className='h-[80vh] p-4 text-zinc-100'>
         <div className='h-[100%] flex flex-col items-center justify-center'>
-          <h1 className='text-5xl font-semibold text-zinc-500 mb-8'>
+          <h1 className='text-3xl sm:text-5xl font-semibold text-zinc-500 mb-8 text-center'>
             Your order history will show up here
           </h1>
         </div>

@@ -105,40 +105,36 @@ const Cart = () => {
       )}
       {Cart && Cart.length > 0 && (
         <div className='bg-zinc-900 p-4'>
-          <h1 className='text-5xl font-semibold text-zinc-500 mb-8'>
+          <h1 className='text-4xl sm:text-5xl font-semibold text-zinc-400 mb-8 text-center sm:text-start'>
             Your Cart
           </h1>
 
           {Cart.map((items, i) => (
             <div 
-              className='w-full my-4 rounded flex flex-col md:flex-row p-4 bg-zinc-800 justify-between items-center'
+              className='w-full my-4 rounded flex p-4 bg-zinc-800 justify-between items-center'
               key={i}
             >
               <img 
                 src={items.url} 
                 alt="/"
-                className='h-[20vh] md:h-[10vh] object-cover' 
+                className='h-[8vh] md:h-[16vh] object-cover brightness-[75%]' 
               />
-              <div className='w-full ms-10'>
-                <h1 className='text-2xl text-zinc-100 font-semibold text-start mt-2 md:mt-0'>
+              <div className='w-full ms-4 sm:ms-10'>
+                <h1 className='text-xl sm:text-2xl text-zinc-100 font-semibold text-start mt-2 md:mt-0'>
                   {items.title}
                 </h1>
-                <p className='text-normal text-zinc-300 mt-2 hidden lg:block'>
-                  {items.desc.slice(0, 100)}...
-                </p>
-                <p className='text-normal text-zinc-300 mt-2 hidden md:block lg:hidden'>
-                  {items.desc.slice(0, 65)}...
-                </p>
-                <p className='text-normal text-zinc-300 mt-2 block md:hidden'>
-                  {items.desc.slice(0, 100)}...
-                </p>
+                <div className='hidden sm:block'>
+                  <p className='text-xs sm:text-xl text-zinc-300 mt-2'>
+                    {items.desc.slice(0, 75)}...
+                  </p>
+                </div>
               </div>
-              <div className='flex mt-4 w-full md:w-auto items-center justify-between'>
-                <h2 className='text-zinc-100 text-3xl font-semibold flex'>
+              <div className='flex flex-col gap-6 mt-4 w-full md:w-auto items-center justify-between'>
+                <h2 className='text-zinc-100 text-2xl sm:text-3xl font-semibold flex'>
                   ${items.price}
                 </h2>
                 <button
-                  className='bg-red-100 text-red-700 border border-red-700 rounded p-2 ms-12 me-4 scale-[150%]'
+                  className='bg-red-100 text-red-700 border border-red-700 rounded p-2  scale-[150%] hover:cursor-pointer'
                   onClick={() => deleteItem(items._id)}
                 >
                   <AiFillDelete />
@@ -150,8 +146,8 @@ const Cart = () => {
         )}
 
         {Cart && Cart.length > 0 && (
-          <div className='mt-4 w-full p-4 flex flex-col items-end justify-center'>
-            <div className='p-4 bg-zinc-800 rounded'>
+          <div className='mt-4 w-full p-4 flex flex-col items-center sm:items-end justify-center border-t-4 border-zinc-400'>
+            <div className='px-8 py-2 sm:px-8 sm:py-4 bg-zinc-800 rounded'>
               <h1 className='text-3xl text-zinc-200 font-semibold'>
                 Total Amount
               </h1>
@@ -160,12 +156,12 @@ const Cart = () => {
               <h2 className='me-12'>{Cart.length} books</h2> 
               <h2 className='ms-12'>$ {Total}</h2>
             </div>
-            <div className='w-[13%] mt-8'>
+            <div className='sm:w-[13%] mt-8'>
               <button 
-                className='bg-zinc-100 rounded p-4 flex justify-center w-full font-semibold hover:bg-zinc-300 transition-all duration-300'
+                className='bg-zinc-300 rounded px-16 py-2 sm:p-4 flex justify-center w-full font-semibold hover:text-gray-200 hover:bg-zinc-800 transition-all duration-300'
                 onClick={placeOrder}
               >
-                Place your order
+                Checkout
               </button>
             </div>
           </div>

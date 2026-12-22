@@ -86,10 +86,10 @@ const BookDetails = () => {
                     <img 
                       src={Book.url} 
                       alt="/" 
-                      className='h-[30vh] lg:h-[50vh] brightness-[70%] rounded-xl'
+                      className='h-[30vh] lg:h-[50vh] lg:w-[120vh] brightness-[70%] rounded-xl'
                     />
                     {isUserLoggedIn === true && role ==="user" && (
-                      <div className='flex flex-col gap-4 mb-[70%] -mr-30'>
+                      <div className='grid grid-cols-2 sm:flex sm:flex-col gap-4 sm:mb-[70%] -mr-30'>
                         <button 
                           className='bg-zinc-200 rounded-full text-3xl p-4 hover:text-blue-600 hover:scale-[110%] transition-all duration-300'
                           onClick={() =>{
@@ -100,7 +100,7 @@ const BookDetails = () => {
                           <CiBookmark />
                         </button>
                         <button 
-                          className='bg-zinc-200 rounded-full text-3xl p-4 hover:text-blue-600 hover:scale-[110%] transition-all duration-300'
+                          className='bg-zinc-200 rounded-full text-3xl p-4 hover:text-blue-600 hover:scale-[110%] transition-all duration-300 sm:mt-4'
                           onClick={handleCart}
                         >
                           <FaCartShopping /> 
