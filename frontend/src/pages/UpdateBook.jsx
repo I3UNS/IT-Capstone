@@ -113,8 +113,8 @@ const UpdateBook = () => {
   }, []);
       
     return (
-    <div className='bg-zinc-900 h-[100%] p-0 md:p-4'>
-        <h1 className='text-2xl md:text-4xl font-semibold text-zinc-500 mb-8'>
+    <div className='bg-zinc-900 h-[100%] py-4 sm:p-0 md:p-4'>
+        <h1 className='text-2xl md:text-4xl font-semibold text-zinc-500 mb-4 sm:mb-8 text-center sm:text-start'>
             Update Book
         </h1>
         <div className='p-6 bg-zinc-800 rounded'>
@@ -210,7 +210,7 @@ const UpdateBook = () => {
                 />
             </div>
             <button
-                className='mt-4 px-3 bg-blue-500 text-white font-semibold py-2 rounded hover:bg-blue-600 transition-all duration-300'
+                className='block mx-auto mt-4 px-14 bg-blue-500 text-white font-semibold py-2 rounded-xl hover:bg-blue-600 transition-all duration-300'
                 onClick={submit}
             >
                 Submit

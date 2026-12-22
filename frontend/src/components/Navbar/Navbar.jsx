@@ -114,7 +114,7 @@ const Navbar = () => {
             </div>
             </nav>
 
-            <div className={`${MobileNav} bg-zinc-800 h-screen absolute mt-14 top-0 left-0 px-10 w-full z-40 flex flex-col items-center justify-center`}>
+            <div className={`${MobileNav} bg-zinc-800 h-screen absolute mt-18 top-0 left-0 px-10 w-full z-40 flex flex-col items-center justify-center`}>
                 { links.map(( items, i ) => (
                         <Link to={items.link}
                             className="text-white text-3xl font-semibold mb-8 hover:text-blue-500 transition-all duration-300" 

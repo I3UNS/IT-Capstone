@@ -7,9 +7,8 @@ const MobileNav = () => {
 
   const role = useSelector((state) => state.auth.role );
 
-
   return (
-    <>
+    <div className='bg-zinc-800 px-2 py-6 sm:p-0 sm:bg-inherit'>
         {role === "user" && (
             <div className='lg:hidden w-full flex items-center justify-between mt-4'>
         <Link
@@ -55,7 +54,7 @@ const MobileNav = () => {
         </Link> */}
     </div>
         )}
-    </>
+    </div>
   )
 }
 

@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react'
 import Loader from '../components/Loader/Loader'
 import BookCard from '../components/BookCard/BookCard'
 import emptybox from '../assets/emptybox.png'
+import { BiSolidCategory } from "react-icons/bi";
+
 
 const Books = () => {
   const [Book, setBook] = useState();
@@ -15,6 +17,9 @@ const Books = () => {
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState('createdAt');
   const [order, setOrder] = useState('desc');
+
+  const [MobileFilter, setMobileFilter] = useState('hidden');
+  const [MobileBooks, setMobileBooks] = useState('grid');
 
   useEffect(() => {
       const controller = new AbortController();
@@ -91,9 +96,40 @@ const Books = () => {
   };
   
   return (
-    <div className='grid gap-4 bg-zinc-900 justify-around w-full px-12 py-8'>
-      <div className='flex gap-20 mt-10 justify-between'>
-        <div className='flex flex-col gap-2 h-screen text-zinc-200 text-xl bg-zinc-800 px-12 py-6 rounded'>
+    <div className='grid bg-zinc-900 px-6 py-8'>
+      <div className='grid justify-between items-start'>
+        <button 
+          className="block md:hidden text-white text-4xl hover:text-zinc-400 mt-2" 
+          onClick={() => {
+            MobileFilter === "flex" ? setMobileFilter("hidden") : setMobileFilter("flex")
+            MobileBooks === "grid" ? setMobileBooks("hidden") : setMobileBooks("grid")
+          }
+        }>
+          <BiSolidCategory />
+        </button>
+        <div className='flex col-start-2 justify-self-end gap-10 text-gray-300 mb-4 mr-4'>
+            <select
+              className='bg-zinc-800 px-6 py-2 rounded appearance-none outline-2 outline-zinc-600 hover:outline-zinc-200 hover:cursor-pointer transition-all duration-300' 
+              value={sortBy} 
+              onChange={(e) => setSortBy(e.target.value)}>
+                <option value="createdAt">Latest</option>
+                <option value="price">Price</option>
+                {/* <option value="name">Title</option> */}
+            </select>
+            <button 
+              className='bg-zinc-800 px-6 py-2 rounded outline-2 outline-zinc-600 hover:outline-zinc-200 hover:cursor-pointer transition-all duration-300'
+              onClick={() => setOrder(order === "asc" ? "desc" : "asc")}>
+                <div className='flex items-center gap-4'>
+                {order === 'asc' ? "Asc" : "Desc"} <p className='text-2xl'>⇅</p>
+                </div>
+            </button>
+          </div>
+      </div>
+
+      <div className='flex min-w-0 gap-4 md:gap-20 mt-10 justify-center md:justify-between'>
+
+        {/* Filter */}
+        <div className={`${MobileFilter} md:flex flex-col gap-2 h-screen text-zinc-200 text-xl bg-zinc-800 px-12 py-6 rounded`}>
           <div className='bg-zinc-400 p-2 z-2 mt-6 rounded-xl'>
                   <input 
                       className='text-black text-ls p-2 w-[100%] outline-none rounded-xl'
@@ -141,38 +177,23 @@ const Books = () => {
 
             <button 
               type="reset" 
-              className='px-4 py-2 mt-10 text-gray-100 font-semibold w-[100%] bg-blue-600 hover:cursor-pointer hover:text-red-600 hover:bg-zinc-400 hover:scale-[105%] transition-all duration-300 rounded'
+              className='px-4 py-2 mt-6 md:mt-10 text-gray-100 font-semibold w-[100%] bg-blue-600 hover:cursor-pointer hover:text-red-600 hover:bg-zinc-400 hover:scale-[105%] transition-all duration-300 rounded'
               onClick={resetFilters}>Reset</button>
           </div>
 
         </div>
+
+        {/* Loading Books */}
         {!Book && (
           <div className='flex items-center justify-center my-8'>
             <Loader />{" "}
           </div>
         )}
-
+        
+        {/* Books */}
         <div className='flex flex-col'>
-          <div className='flex justify-end gap-10 text-gray-300 mb-4'>
-            <select
-              className='bg-zinc-800 px-6 py-2 rounded appearance-none outline-2 outline-zinc-600 hover:outline-zinc-200 hover:cursor-pointer transition-all duration-300' 
-              value={sortBy} 
-              onChange={(e) => setSortBy(e.target.value)}>
-                <option value="createdAt">Latest</option>
-                <option value="price">Price</option>
-                {/* <option value="name">Title</option> */}
-            </select>
-            <button 
-              className='bg-zinc-800 px-6 py-2 rounded outline-2 outline-zinc-600 hover:outline-zinc-200 hover:cursor-pointer transition-all duration-300'
-              onClick={() => setOrder(order === "asc" ? "desc" : "asc")}>
-                <div className='flex items-center gap-4'>
-                {order === 'asc' ? "Asc" : "Desc"} <p className='text-2xl'>⇅</p>
-                </div>
-            </button>
-          </div>
-
           {Book && Book.length === 0 && (
-            <div className='flex flex-col mt-40 items-center justify-center text-white font-semibold text-3xl'>
+            <div className=" md:flex flex-col mt-40 items-center justify-center text-white font-semibold text-3xl">
               <h1>Library is empty</h1>
               <img 
                 className='scale-[30%] -mt-30 brightness-[50%]'
@@ -181,7 +202,7 @@ const Books = () => {
             </div>
           )} 
 
-          <div className='grid grid-cols-1 w-[100%] sm:grid-cols-3 md:grid-cols-4 gap-4'>
+          <div className={`${MobileBooks} md:grid grid-cols-2  sm:grid-cols-3 md:grid-cols-4 gap-4`}>
             {Book && Book.map(
               ( items, i ) => 
                 <div key={i}>
@@ -191,16 +212,18 @@ const Books = () => {
           </div>
         </div>
       </div>
-        <div className='flex gap-6 items-center justify-center mt-8'>
+
+      {/* Pagination */}
+        <div className='flex gap-4 md:gap-6 items-center justify-center mt-8'>
           <button 
-            className='px-4 py-2 mt-2 mb-4 text-gray-100 font-semibold w-35 bg-blue-600 rounded hover:cursor-pointer hover:scale-105 transition-all duration-300s'
+            className='p-2 md:px-4 md:py-2 mt-2 mb-4 text-gray-100 font-semibold w-35 bg-blue-600 rounded hover:cursor-pointer hover:scale-105 transition-all duration-300s'
             disabled={page <= 1} 
             onClick={() => setPage((p) => p - 1)}>
               Previous
           </button>
-          <span className='text-gray-400'>Page <span className='text-gray-200 font-semibold'>{page}</span> of {totalPages}</span>
+          <span className='text-gray-400 text-nowrap'><span className='text-gray-200 font-semibold'>{page}</span> of {totalPages}</span>
           <button 
-            className='px-4 py-2 mt-2 mb-4 text-gray-100 font-semibold w-35 bg-blue-600 rounded hover:cursor-pointer hover:scale-105 transition-all duration-300s'
+            className='px-2 py-2 mt-2 mb-4 text-gray-100 font-semibold w-35 bg-blue-600 rounded hover:cursor-pointer hover:scale-105 transition-all duration-300s'
             disabled={page >= totalPages} 
             onClick={() => setPage((p) => p + 1)}>
               Next

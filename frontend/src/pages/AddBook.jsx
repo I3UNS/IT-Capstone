@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 const AddBook = () => {
 
     const [Genres, setGenres] = useState([]);
+    
     const headers = { 
     id: localStorage.getItem("id"),
     authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -84,7 +85,7 @@ const AddBook = () => {
   };
   return (
     <div className='h-[100%] p-0 md:p-4'>
-        <h1 className='text-2xl md:text-4xl font-semibold text-zinc-500 mb-2'>
+        <h1 className='text-2xl md:text-4xl font-semibold text-zinc-500 mb-4 text-center sm:text-start'>
             Add Book
         </h1>
         <div className='p-6 bg-zinc-800 rounded'>
@@ -180,7 +181,7 @@ const AddBook = () => {
             </div>
             <div className='flex items-center justify-center'>
                 <button
-                    className='mt-2 w-[50%] px-3 bg-blue-500 text-white font-semibold py-2 rounded-xl hover:bg-blue-600 transition-all duration-300'
+                    className='block mx-auto px-14 mt-2 w-[50%] bg-blue-500 text-white font-semibold py-2 rounded-xl hover:bg-blue-600 transition-all duration-300'
                     onClick={submit}
                 >
                     Submit

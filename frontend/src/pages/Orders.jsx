@@ -75,7 +75,6 @@ const Orders = () => {
           </div>
         </div>
 
-
         {Order.map(
           (items, i) => 
             <div className='bg-zinc-800 w-full rounded p-4 flex gap-2 hover:bg-zinc-900'>
@@ -95,7 +94,7 @@ const Orders = () => {
               <div className='w-[17%] md:w-[9%]'>
                 <h1>{items.book.price}</h1>
               </div>
-              <div className='w-[30%] md:w-[16%]'>
+              <div className='w-[30%] md:w-[16%] '>
                 <h1 className='font-semibold'>
                   <button 
                     className='hover:scale-105 hover:cursor-pointer transition-all duration-300'
@@ -112,11 +111,11 @@ const Orders = () => {
                   </button>
                 </h1>
 
-                <div className={`${Option === i ? "flex" : "hidden"} flex fit-contain mt-4`}>
+                <div className={`${Option === i ? "flex" : "hidden"} flex flex-col gap-4 mt-4`}>
                   <select 
                     name="status" 
                     id="" 
-                    className='bg-gray-800 p-2 rounded w-[75%] appearance-none'
+                    className='bg-zinc-600 p-2 rounded w-[90%] appearance-none text-center'
                     onChange={handleStatusUpdate}
                     value={Value.status}>
                     {[
@@ -134,7 +133,7 @@ const Orders = () => {
                     ))}
                   </select>
                   <button
-                    className='mx-4 hover:text-green-500 hover:cursor-pointer transition-all duration-300'
+                    className='block mx-auto scale-[150%] hover:text-green-500 hover:cursor-pointer transition-all duration-300'
                     onClick={() => {
                       setOption(-1);
                       submitUpdates(i);

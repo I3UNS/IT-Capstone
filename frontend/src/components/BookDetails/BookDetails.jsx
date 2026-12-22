@@ -80,9 +80,9 @@ const BookDetails = () => {
   return (
     <>
         {Book && (
-            <div className='px-6 h-screen md:px-12 py-8 bg-zinc-900 flex flex-col md:flex-row items-center justify-center gap-8'>
+            <div className='px-6 h-full sm:h-screen md:px-12 py-8 bg-zinc-900 flex flex-col md:flex-row items-center justify-center gap-8'>
                 <div className='w-full lg:w-[30%]'>
-                  <div className='bg-zinc-800 p-12 rounded gap-16 flex items-center justify-around rounded-2xl'>
+                  <div className='bg-zinc-800 p-6 sm:p-10 rounded gap-8 flex flex-col sm:flex-row items-center sm:justify-around rounded-2xl'>
                     <img 
                       src={Book.url} 
                       alt="/" 
@@ -109,14 +109,14 @@ const BookDetails = () => {
                     )}
 
                     {isUserLoggedIn === true && role ==="admin" && (
-                      <div className='flex flex-col gap-4 mb-[70%] -mr-30'>
+                      <div className='grid grid-cols-2 sm:flex sm:flex-col gap-4 sm:mb-[70%] -mr-30'>
                         <Link
                           to={`/updateBook/${id}`} 
                           className='bg-zinc-200 rounded-full text-3xl p-4 hover:text-blue-600 hover:scale-[110%] transition-all duration-300'>
                           <FaRegEdit />
                         </Link>
                         <button 
-                          className='bg-zinc-200 rounded-full text-3xl p-4 hover:text-blue-600 hover:scale-[110%] transition-all duration-300 mt-4'
+                          className='bg-zinc-200 rounded-full text-3xl p-4 hover:text-blue-600 hover:scale-[110%] transition-all duration-300 sm:mt-4'
                           onClick={handleDelete}>
                           <MdDeleteOutline /> 
                         </button>
