@@ -97,6 +97,7 @@ const Books = () => {
   
   return (
     <div className='grid bg-zinc-900 px-6 py-8'>
+      
       <div className='grid justify-between items-start'>
         <button 
           className="block md:hidden text-white text-4xl hover:text-zinc-400 mt-2" 
@@ -107,7 +108,9 @@ const Books = () => {
         }>
           <BiSolidCategory />
         </button>
-        <div className='flex col-start-2 justify-self-end gap-10 text-gray-300 mb-4 mr-4'>
+          
+        {/* Sorting */}
+        <div className='flex col-start-2 justify-self-end gap-10 text-gray-300 m-4'>
             <select
               className='bg-zinc-800 px-6 py-2 rounded appearance-none outline-2 outline-zinc-600 hover:outline-zinc-200 hover:cursor-pointer transition-all duration-300' 
               value={sortBy} 
@@ -126,7 +129,7 @@ const Books = () => {
           </div>
       </div>
 
-      <div className='flex min-w-0 gap-4 md:gap-20 mt-10 justify-center md:justify-between'>
+      <div className='flex min-w-0 gap-4 mt-10 justify-center md:justify-around'>
 
         {/* Filter */}
         <div className={`${MobileFilter} md:flex flex-col gap-2 h-screen text-zinc-200 text-xl bg-zinc-800 px-12 py-6 rounded`}>
