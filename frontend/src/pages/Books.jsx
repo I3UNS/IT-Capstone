@@ -169,10 +169,10 @@ const Books = () => {
                       <input 
                       type="checkbox" 
                       name="author" 
-                      value={items.author} 
+                      value={items} 
                       id=""
                       onClick={handleFilterChange(setAuthor)}/>
-                      {items.author}
+                      {items}
                   </label>                            
                 </div>
               )}
