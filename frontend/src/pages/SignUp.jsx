@@ -16,6 +16,13 @@ const SignUp = () => {
     setValues({...Values, [name]: value});
   };
 
+  const showPass = (e) => {
+    const isChecked = e.target.checked;
+    const inputElement = document.getElementById('password');
+    
+    isChecked && inputElement.type === 'password' ? inputElement.type = 'text' : inputElement.type = 'password';
+  }
+
   const submit = async () => {
     try {
       
@@ -82,15 +89,23 @@ const SignUp = () => {
             >
               Password
             </label>
+
             <input 
               type="password"
               className='w-full mt-2 bg-zinc-900 text-zinc-100 p-2 border rounded-lg outline-none'
               placeholder='password' 
               name='password'
+              id='password'
               required
               value={Values.password}
               onChange={change}
-            />
+              />
+            <div className='flex'>
+              <input 
+                type="checkbox"
+                onChange={showPass}/>
+                <span className='text-white p-2'>Show Password</span>
+            </div>
           </div>
         </div>
         <div className='mt-4'>
