@@ -4,7 +4,7 @@ import dev from '../assets/dev.jpeg'
 const AboutUs = () => {
   return (
     <div className='bg-zinc-900 flex flex-col justify-center items-center text-zinc-200 h-screen'>
-      <h1 className='text-3xl text-center border-b-4 mt-4'>
+      <h1 className='text-3xl text-center border-b-4 mt-20 sm:mt-4'>
         About Us
       </h1>
       <div className='flex flex-col items-center gap-6 py-8'>
