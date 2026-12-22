@@ -17,7 +17,7 @@ const RecentAdded = () => {
   
   return (
     <div className='mt-8 px-4'>
-      <h4 className='text-3xl text-zinc-100'>Recently Added</h4>
+      <h4 className='text-3xl text-zinc-100 font-bold border-b-4 border-zinc-400'>Recently Added</h4>
       {!Book && (
         <div className='flex items-center justify-center my-8'>
           <Loader />{" "}

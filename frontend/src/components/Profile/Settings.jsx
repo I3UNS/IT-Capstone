@@ -11,32 +11,35 @@ const Settings = () => {
       authorization: `Bearer ${localStorage.getItem("token")}`,
     };
   
-  /*Address update 
-    const change = (e) => {
-      const {name, value} = e.target;
-      setValue({...Value, [name]: value});
-    }
-  */
-    useEffect(() => {
-      const fetch = async () => {
-        const response = await axios.get(
-          "http://localhost:3000/api/v1/get-user-information", 
-          { headers }
-        );
-        setProfileData(response.data);
-        // setValue({ address: response.data.address});
-      };
-      fetch();
-    }, [])
+  
+  const change = (e) => {
+    const {name, value} = e.target;
+    setValue({...Value, [name]: value});
+  }
 
-    // const submit = async() =>{
-    //   const response = await axios.put(
-    //     "http://localhost:3000/api/v1/update-address", 
-    //     Value, 
-    //     { headers }
-    //   );
-    //   console.log(response);
-    // };
+  useEffect(() => {
+    const fetch = async () => {
+      const response = await axios.get(
+        "http://localhost:3000/api/v1/get-user-information", 
+        { headers }
+      );
+      setProfileData(response.data);
+      setValue({
+        username: response.data.username,
+        email: response.data.email,
+      });
+    };
+    fetch();
+  }, [])
+
+    const submit = async() =>{
+      const response = await axios.put(
+        "http://localhost:3000/api/v1/update-user-information", 
+        Value, 
+        { headers }
+      );
+      console.log(response);
+    };
 
   return (
     <>
@@ -50,36 +53,33 @@ const Settings = () => {
           <h1 className='text-3xl md:text-5xl font-semibold text-zinc-500 mb-8'>
             Settings
           </h1>
-          <div className='flex gap-12'>
+          <div className='flex flex-col bg-zinc-800 p-6 rounded gap-12 items-start justify-center'>
             <div className=''>
-              <label htmlFor="">Username</label>
-              <p className='p-2 rounded bg-zinc-800 mt-2 font-semibold'>
-                {ProfileData.username}
-              </p>
+              <label className='mr-20'>Username</label>
+              <input 
+                className='px-10 py-2 rounded bg-zinc-600 text-gray-200 mt-2 font-semibold outline-none'
+                type='text'
+                name='username'
+                value={ProfileData.username}
+                onChange={change}>
+              </input>
             </div>
             <div className=''>
-              <label htmlFor="">Email</label>
-              <p className='p-2 rounded bg-zinc-800 mt-2 font-semibold'>
-                {ProfileData.email}
-              </p>
+              <label className='mr-28'>Email</label>
+              <input 
+                className='px-10 py-2 rounded bg-zinc-600 text-gray-200 mt-2 font-semibold outline-none'
+                type="email"
+                name='email'
+                value={ProfileData.email}
+                onChange={change}>
+                
+              </input>
             </div>
           </div>
-
-          {/* Address 
-          <div className='mt-4 flex flex-col'>
-            <label htmlFor="">Address</label>
-            <textarea
-              className="p-2 rounded bg-zinc-800 mt-2 font-semibold"
-              rows="5"
-              placeholder="Address"
-              name="address"
-              value={Value.address}
-            />
-          </div> */}
-          <div className='mt-4 flex justify-end'>
+          <div className='mt-10 flex justify-end'>
             <button 
-              className='bg-yellow-500 text-zinc-900 font-semibold px-3 py-2 rounded hover:bg-yellow-400 transition-all duration-300'
-              // onClick={submit}
+              className='bg-zinc-600 text-gray-200 w-[45%] font-semibold px-3 py-2 rounded hover:bg-blue-600 transition-all duration-300'
+              onClick={submit}
             >
               Update
             </button>

@@ -9,7 +9,7 @@ import UserDetails from './UserDetails';
 const Orders = () => {
   const [Order, setOrder] = useState()
   const [Option, setOption] = useState(-1);
-  const [Value, setValue] = useState({ status: "" });
+  const [Value, setValue] = useState({ status: "Order Placed" });
   const [UserDiv, setUserDiv] = useState("hidden");
   const [UserDivData, setUserDivData] = useState()
 

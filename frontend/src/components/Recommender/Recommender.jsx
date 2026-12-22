@@ -19,7 +19,6 @@ const Recommender = () => {
       });
 
       setRecommendations(response.data.recommendations);
-
     } catch (error) {
       console.log(`Error: ${error.message} - ${error}`)
     }
@@ -30,22 +29,23 @@ const Recommender = () => {
   }, [fetchRecommendations]);
 
   // When there's no user interactions or recommendations, the recommender div will be hidden
-  if(!Recommendations) return null;
+  if(Recommendations.length === 0) return null;
 
   return (
     <div className='mt-8 px-4'>
-      <h4 className='text-3xl text-zinc-100'>Recommendations</h4>
-      {!Recommendations && (
-        <div className='hidden'></div>
+      <h4 className='text-3xl text-zinc-100 font-bold border-b-4 border-zinc-400'>Recommendations</h4>
+
+      {Recommendations && (
+        <div className='my-8 grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 gap-4'>
+            {Recommendations.map(
+              ( items, i ) => 
+              <div key={i}>
+                <BookCard data={ items }/>{" "} 
+              </div>
+            )}
+        </div>
       )}
-      <div className='my-8 grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 gap-4'>
-        {Recommendations && Recommendations.map(
-          ( items, i ) => 
-          <div key={i}>
-            <BookCard data={ items }/>{" "} 
-          </div>
-        )}
-      </div>
+      
     </div>
   )
 };

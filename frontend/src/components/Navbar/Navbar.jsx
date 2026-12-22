@@ -130,13 +130,19 @@ const Navbar = () => {
                     <>
                     <Link 
                         to="/login" 
-                        className="px-4 mb-8 py-2 text-white text-3xl font-semibold border border-blue-500 rounded hover:bg-white hover:text-zinc-800 transition-all duration-300"
+                        className={`${MobileNav} px-4 mb-8 py-2 text-white text-3xl font-semibold border border-blue-500 rounded hover:bg-white hover:text-zinc-800 transition-all duration-300`}
+                        onClick={() => 
+                            MobileNav === "hidden" ? setMobileNav("block") : setMobileNav("hidden")
+                        }
                     >
                         Login
                     </Link>
                     <Link
                         to="/signup" 
-                        className="px-4 mb-8 py-2 text-white text-3xl font-semibold bg-blue-500 rounded hover:bg-white hover:text-zinc-800 transition-all duration-300"
+                        className={`${MobileNav} px-4 mb-8 py-2 text-white text-3xl font-semibold bg-blue-500 rounded hover:bg-white hover:text-zinc-800 transition-all duration-300`}
+                        onClick={() => 
+                            MobileNav === "hidden" ? setMobileNav("block") : setMobileNav("hidden")
+                        }
                     >
                         Sign Up
                     </Link>

@@ -96,15 +96,15 @@ const SignUp = () => {
         <div className='mt-4'>
           <div>
             <button 
-              className='w-full bg-blue-500 text-zinc-100 text-xl font-semibold p-2 outline-none' 
+              className='w-full bg-blue-500 text-zinc-100 text-xl font-semibold p-2 outline-none rounded-xl hover:bg-zinc-300 hover:text-blue-600 transition-all duration-300 hover:cursor-pointer' 
               onClick={submit}
             >
               Sign Up
             </button>
           </div>
-          <p className='flex mt-4 items-center justify-center text-zinc-200 font-semibold'>
+          <p className='flex mt-4 justify-center text-zinc-200 font-semibold'>
             Already have an account? &nbsp;
-            <Link to="/login" className="hover:text-blue-500">
+            <Link to="/login" className="hover:text-blue-500 text-nowrap">
               <u>Login</u>
             </Link>
           </p>

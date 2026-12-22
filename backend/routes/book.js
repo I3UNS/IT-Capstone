@@ -84,6 +84,7 @@ router.get("/books", async (req, res) => {
         const sortBy = sortFields.includes(req.query.sortBy) ? req.query.sortBy : 'createdAt';
         const order = req.query.order === 'asc' ? 1 : -1;
         const authMap = await Book.find().select('author -_id').lean();
+        const genreMap = await Book.find().distinct('genre').lean();
         
         const [items, totalItems] = await Promise.all([
             Book.find(filter)
@@ -98,6 +99,7 @@ router.get("/books", async (req, res) => {
         res.json({
             data: items,
             authors: authMap,
+            genres: genreMap,
             pagination: {
                 totalItems,
                 totalPages: currTotalPages,
