@@ -8,18 +8,13 @@ const Books = () => {
   const [Genre, setGenre] = useState([]);
   const [Author, setAuthor] = useState([]);
   const [AuthorMap, setAuthorMap] = useState([]);
+  const [GenreMap, setGenreMap] = useState([]);
 
   const [totalPages, setTotalPages] = useState(1);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState('createdAt');
   const [order, setOrder] = useState('desc');
-
-  const genres = [
-                "Action", "Adventure", "Drama", 
-                "Fantasy", "Thriller", "Romance", 
-                "Comedy", "Philosophy", "Others"
-  ];
 
   useEffect(() => {
       const controller = new AbortController();
@@ -46,6 +41,7 @@ const Books = () => {
             setBook(data.data);
             setTotalPages(data.pagination.totalPages > 0? data.pagination.totalPages : 1);
             setAuthorMap(data.authors);
+            setGenreMap(data.genres);
           })
         } catch (error) {
           if(error.name !== 'AbortError'){
@@ -58,7 +54,7 @@ const Books = () => {
       return () => {
         controller.abort();
       }
-    }, [page, search, Genre, Author, AuthorMap, sortBy, order]);
+    }, [page, search, Genre, Author, AuthorMap, GenreMap, sortBy, order]);
 
   const handleFilterChange = (setter) => (e) => {
     if(setter === setGenre){
@@ -111,7 +107,7 @@ const Books = () => {
           <div className='py-4'>
             <h2 className='underline font-semibold mb-4'>Genres</h2>
             <div className='overflow-y-scroll bg-zinc-900 rounded h-64 p-4'>
-              {genres.map((items, i) => (
+              {GenreMap.map((items, i) => (
                 <div className='px-2' key={i}>
                   <label className='flex gap-2 hover:cursor-pointer hover:text-blue-400'>
                       <input 

@@ -1,13 +1,34 @@
 import axios from 'axios';
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 const AddBook = () => {
 
-    const genres = [
-        "Action", "Adventure", "Drama", 
-        "Fantasy", "Thriller", "Romance", 
-        "Comedy", "Philosophy", "Others"
-    ];
+    const [Genres, setGenres] = useState([]);
+    const headers = { 
+    id: localStorage.getItem("id"),
+    authorization: `Bearer ${localStorage.getItem("token")}`,
+  };
+
+    useEffect(() => {
+      async function fetchGenres() {
+        try {
+            const res = await fetch("http://localhost:3000/api/v1/books", 
+            {headers: {
+                'Accept': 'application/json'
+            }})
+            .then((res) => res.json())
+            .then((data) => {
+                setGenres(data.genres);
+            })
+        }
+        catch (error) {
+            console.log(error);   
+        }
+      }
+      
+      fetchGenres();
+    }, [])
+    
     const [Book, setBook] = useState({
         url: "",
         title: "",
@@ -16,11 +37,6 @@ const AddBook = () => {
         price: "",
         desc: "",
     });
-
-    const headers = { 
-    id: localStorage.getItem("id"),
-    authorization: `Bearer ${localStorage.getItem("token")}`,
-  };
 
   const change = (e) => {
     const { name, value } = e.target;
@@ -118,7 +134,7 @@ const AddBook = () => {
                 <label htmlFor="" className='text-zinc-400'>
                     Genres
                 </label>
-                {genres && genres.map(
+                {Genres && Genres.map(
                     (items, i) => (
                         <div className='px-2' key={i}>
                             <label className='flex gap-2'>
