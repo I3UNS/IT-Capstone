@@ -33,7 +33,7 @@ const Recommender = () => {
 
   return (
     <div className='mt-8 px-4'>
-      <h4 className='text-3xl text-zinc-100'>Recommendations</h4>
+      <h4 className='text-3xl text-zinc-100 font-bold border-b-4 border-zinc-400'>Recommendations</h4>
 
       {Recommendations && (
         <div className='my-8 grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 gap-4'>
