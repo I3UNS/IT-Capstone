@@ -84,7 +84,7 @@ const AddBook = () => {
     }
   };
   return (
-    <div className='h-[100%] p-0 md:p-4'>
+    <div className='sm:h-[100%] p-0 md:p-4'>
         <h1 className='text-2xl md:text-4xl font-semibold text-zinc-500 mb-4 text-center sm:text-start'>
             Add Book
         </h1>

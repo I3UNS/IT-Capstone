@@ -3,6 +3,9 @@ import Loader from '../components/Loader/Loader'
 import BookCard from '../components/BookCard/BookCard'
 import emptybox from '../assets/emptybox.png'
 import { BiSolidCategory } from "react-icons/bi";
+import { IoIosArrowForward } from "react-icons/io";
+import { IoIosArrowBack } from "react-icons/io";
+import MobileNav from '../components/Profile/MobileNav';
 
 
 const Books = () => {
@@ -96,11 +99,11 @@ const Books = () => {
   };
   
   return (
-    <div className='grid bg-zinc-900 px-6 py-8'>
+    <div className='grid bg-zinc-900 sm:px-6 sm:py-8'>
       
-      <div className='grid justify-between items-start'>
+      <div className='grid justify-between items-start mt-6 sm:m-0'>
         <button 
-          className="block md:hidden text-white text-4xl hover:text-zinc-400 mt-2" 
+          className="block md:hidden text-white text-4xl hover:text-zinc-400 mt-6 ms-4" 
           onClick={() => {
             MobileFilter === "flex" ? setMobileFilter("hidden") : setMobileFilter("flex")
             MobileBooks === "grid" ? setMobileBooks("hidden") : setMobileBooks("grid")
@@ -132,7 +135,7 @@ const Books = () => {
       <div className='flex min-w-0 gap-4 mt-10 justify-center md:justify-around'>
 
         {/* Filter */}
-        <div className={`${MobileFilter} md:flex flex-col gap-2 h-screen text-zinc-200 text-xl bg-zinc-800 px-12 py-6 rounded`}>
+        <div className={`${MobileFilter} md:flex flex-col gap-2 h-full text-zinc-200 text-xl bg-zinc-800 px-12 py-6 rounded`}>
           <div className='bg-zinc-400 p-2 z-2 mt-6 rounded-xl'>
                   <input 
                       className='text-black text-ls p-2 w-[100%] outline-none rounded-xl'
@@ -188,15 +191,15 @@ const Books = () => {
 
         {/* Loading Books */}
         {!Book && (
-          <div className='flex items-center justify-center my-8'>
+          <div className={`${MobileBooks} h-screen items-center ms-10 sm:ms-30`}>
             <Loader />{" "}
           </div>
         )}
         
         {/* Books */}
-        <div className='flex flex-col'>
+        <div className={`${MobileBooks} flex-col px-2`}>
           {Book && Book.length === 0 && (
-            <div className=" md:flex flex-col mt-40 items-center justify-center text-white font-semibold text-3xl">
+            <div className="flex flex-col mt-40 items-center justify-center text-white font-semibold text-3xl">
               <h1>Library is empty</h1>
               <img 
                 className='scale-[30%] -mt-30 brightness-[50%]'
@@ -217,19 +220,19 @@ const Books = () => {
       </div>
 
       {/* Pagination */}
-        <div className='flex gap-4 md:gap-6 items-center justify-center mt-8'>
+        <div className='flex gap-4 md:gap-6 items-center justify-center mt-8 mb-4'>
           <button 
-            className='p-2 md:px-4 md:py-2 mt-2 mb-4 text-gray-100 font-semibold w-35 bg-blue-600 rounded hover:cursor-pointer hover:scale-105 transition-all duration-300s'
+            className='px-6 py-2 text-gray-100 font-semibold bg-blue-600 rounded hover:cursor-pointer hover:scale-105 transition-all duration-300s'
             disabled={page <= 1} 
             onClick={() => setPage((p) => p - 1)}>
-              Previous
+              <p className='text-xl'><IoIosArrowBack /></p>
           </button>
           <span className='text-gray-400 text-nowrap'><span className='text-gray-200 font-semibold'>{page}</span> of {totalPages}</span>
           <button 
-            className='px-2 py-2 mt-2 mb-4 text-gray-100 font-semibold w-35 bg-blue-600 rounded hover:cursor-pointer hover:scale-105 transition-all duration-300s'
+            className='px-6 py-2 text-gray-100 font-semibold bg-blue-600 rounded hover:cursor-pointer hover:scale-105 transition-all duration-300s'
             disabled={page >= totalPages} 
             onClick={() => setPage((p) => p + 1)}>
-              Next
+              <p className='text-xl'><IoIosArrowForward /></p>
           </button>
         </div>
     </div>

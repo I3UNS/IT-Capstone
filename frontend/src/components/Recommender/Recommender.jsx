@@ -32,11 +32,11 @@ const Recommender = () => {
   if(Recommendations.length === 0) return null;
 
   return (
-    <div className='mt-8 px-4 flex flex-col items-center md:block'>
+    <div className='mt-2 flex flex-col items-center md:block'>
       <h4 className='text-3xl text-zinc-100 font-bold border-b-4 border-zinc-400'>Recommendations</h4>
 
       {Recommendations && (
-        <div className='my-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4'>
+        <div className='my-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6'>
             {Recommendations.map(
               ( items, i ) => 
               <div key={i}>

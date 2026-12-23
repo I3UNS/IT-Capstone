@@ -82,7 +82,7 @@ const BookDetails = () => {
         {Book && (
             <div className='px-6 h-full sm:h-screen md:px-12 py-8 bg-zinc-900 flex flex-col md:flex-row items-center justify-center gap-8'>
                 <div className='w-full lg:w-[30%]'>
-                  <div className='bg-zinc-800 p-6 sm:p-10 rounded gap-8 flex flex-col sm:flex-row items-center sm:justify-around rounded-2xl'>
+                  <div className='bg-zinc-800 p-6 sm:p-4 rounded gap-8 flex flex-col sm:flex-row items-center sm:justify-around rounded-2xl'>
                     <img 
                       src={Book.url} 
                       alt="/" 
@@ -125,10 +125,10 @@ const BookDetails = () => {
                   </div>
                 </div>
                 
-                <div className='p-4 w-full lg:w-3/6 ms-[7%]'>
-                    <h1 className='text-4xl text-zinc-300 font-semibold'>{Book.title}</h1>
-                    <p className='text-zinc-400 mt-1'>by {Book.author}</p>
-                    <p className='text-zinc-500 mt-4 text-xl'>Genres: <span className='text-zinc-300'>{Book.genre.join(", ")}</span></p>
+                <div className='p-4 w-full lg:w-3/6 sm:ms-[7%]'>
+                    <h1 className='text-2xl text-zinc-300 font-semibold sm:text-4xl'>{Book.title}</h1>
+                    <p className='text-zinc-400 mt-1 text-xl'>by <span className='text-zinc-300'>{Book.author}</span></p>
+                    <p className='text-zinc-400 mt-4 text-xl'>Genres: <span className='text-zinc-300'>{Book.genre.join(", ")}</span></p>
                     <p className='text-zinc-500 mt-4 text-xl'>{Book.desc}</p>
                     <p className='text-zinc-100 mt-4 text-3xl font-semibold'>${Book.price}</p>
                 </div>

@@ -37,7 +37,7 @@ const Wishlists = () => {
           </div>
         }
         
-      <div className='grid grid-cols-2 sm:grid-cols-4 gap-4 px-2'>
+      <div className='grid grid-cols-2 sm:grid-cols-4 gap-4 px-2 overflow-y-scroll h-72 sm:h-200'>
         {WishlistBook &&
           WishlistBook.map((items, i) => (
             <div key={i}>

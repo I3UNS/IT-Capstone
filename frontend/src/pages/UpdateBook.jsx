@@ -113,7 +113,7 @@ const UpdateBook = () => {
   }, []);
       
     return (
-    <div className='bg-zinc-900 h-[100%] py-4 sm:p-0 md:p-4'>
+    <div className='bg-zinc-900 h-full sm:h-[100%] py-4 sm:p-2 md:p-14'>
         <h1 className='text-2xl md:text-4xl font-semibold text-zinc-500 mb-4 sm:mb-8 text-center sm:text-start'>
             Update Book
         </h1>
