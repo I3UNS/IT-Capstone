@@ -83,9 +83,10 @@ const AddBook = () => {
         console.log(error);
     }
   };
+
   return (
-    <div className='sm:h-[100%] p-0 md:p-4'>
-        <h1 className='text-2xl md:text-4xl font-semibold text-zinc-500 mb-4 text-center sm:text-start'>
+    <div className='p-0 md:p-4 sm:h-[100%]'>
+        <h1 className='mb-4 text-2xl md:text-4xl text-zinc-500 font-semibold text-center sm:text-start'>
             Add Book
         </h1>
         <div className='p-6 bg-zinc-800 rounded'>
@@ -95,7 +96,7 @@ const AddBook = () => {
                 </label>
                 <input 
                     type="text"
-                    className='w-full mb-6 bg-zinc-900 text-zinc-100 p-2 outline-none' 
+                    className='p-2 mb-6 text-zinc-100 w-full bg-zinc-900 outline-none' 
                     placeholder='Image url'
                     name="url" 
                     required
@@ -109,7 +110,7 @@ const AddBook = () => {
                 </label>
                 <input 
                     type="text"
-                    className='w-full mb-6 bg-zinc-900 text-zinc-100 p-2 outline-none' 
+                    className='p-2 mb-6 text-zinc-100 w-full bg-zinc-900 outline-none' 
                     placeholder='Title of the book'
                     name="title" 
                     required
@@ -123,7 +124,7 @@ const AddBook = () => {
                 </label>
                 <input 
                     type="text"
-                    className='w-full mb-6 bg-zinc-900 text-zinc-100 p-2 outline-none' 
+                    className='p-2 mb-6 text-zinc-100 w-full bg-zinc-900 outline-none' 
                     placeholder='Author of the book'
                     name="author" 
                     required
@@ -157,7 +158,7 @@ const AddBook = () => {
                 </label>
                 <input 
                     type="number"
-                    className='w-full mb-6 bg-zinc-900 text-zinc-100 p-2 outline-none' 
+                    className='p-2 mb-6 text-zinc-100 w-full bg-zinc-900 outline-none' 
                     placeholder='Price of the book'
                     name="price" 
                     required
@@ -171,7 +172,7 @@ const AddBook = () => {
                 </label>
                 <input 
                     type="text"
-                    className='w-full mb-6 bg-zinc-900 text-zinc-100 p-2 outline-none' 
+                    className='p-2 mb-6 text-zinc-100 w-full bg-zinc-900 outline-none' 
                     placeholder='Description of the book'
                     name="desc" 
                     required
@@ -181,7 +182,7 @@ const AddBook = () => {
             </div>
             <div className='flex items-center justify-center'>
                 <button
-                    className='block mx-auto px-14 mt-2 w-[50%] bg-blue-500 text-white font-semibold py-2 rounded-xl hover:bg-blue-600 transition-all duration-300'
+                    className='block mx-auto px-14 py-2 mt-2 w-[50%] text-white font-semibold bg-blue-500 hover:bg-blue-600 transition-all duration-300 rounded-xl'
                     onClick={submit}
                 >
                     Submit

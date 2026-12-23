@@ -48,8 +48,8 @@ const Login = () => {
   }
 
   return (
-    <div className='h-screen bg-zinc-900 px-12 py-8 flex flex-col items-center justify-center'>
-      <div className='bg-zinc-800 rounded-lg px-8 py-5 w-full md:w-3/6 lg:w-2/6'>
+    <div className='flex flex-col items-center justify-center px-12 py-8 bg-zinc-900 h-screen'>
+      <div className='px-8 py-5 w-full md:w-3/6 lg:w-2/6 bg-zinc-800 rounded-lg'>
         <div className='mt-4'>
           <div>
             <label 
@@ -60,7 +60,7 @@ const Login = () => {
             </label>
             <input 
               type="text"
-              className='w-full mt-2 bg-zinc-900 text-zinc-100 p-2 border rounded-lg outline-none'
+              className='p-2 mt-2 w-full border text-zinc-100 bg-zinc-900 outline-none rounded-lg'
               placeholder='Deerin123' 
               name='username'
               required
@@ -79,8 +79,8 @@ const Login = () => {
             </label>
             <input 
               type="password"
-              className='w-full mt-2 bg-zinc-900 text-zinc-100 p-2 border rounded-lg outline-none'
-              placeholder='password' 
+              className='p-2 mt-2 w-full border text-zinc-100 bg-zinc-900 outline-none rounded-lg'
+              placeholder='Password' 
               name='password'
               id='password'
               required
@@ -91,22 +91,22 @@ const Login = () => {
               <input 
                 type="checkbox"
                 onChange={showPass}/>
-                <span className='text-white p-2'>Show Password</span>
+                <span className='p-2 text-white'>Show Password</span>
             </div>
           </div>
         </div>
         <div className='mt-4'>
           <div>
             <button 
-              className='w-full bg-blue-500 text-zinc-100 text-xl font-semibold p-2 outline-none rounded-xl hover:bg-zinc-300 hover:text-blue-600 transition-all duration-300 hover:cursor-pointer' 
+              className='p-2 w-full text-xl font-semibold text-zinc-100 bg-blue-500 rounded-xl outline-none hover:bg-zinc-300 hover:text-blue-600 transition-all duration-300 hover:cursor-pointer' 
               onClick={submit}
             >
               Login
             </button>
           </div>
-          <p className='flex mt-4 justify-center text-zinc-200 font-semibold'>
+          <p className='flex justify-center mt-4 font-semibold text-zinc-200'>
             Already have an account? &nbsp;
-            <Link to="/signup" className="hover:text-blue-500 text-nowrap">
+            <Link to="/signup" className="text-nowrap hover:text-blue-500">
               <u>Sign Up</u>
             </Link>
           </p>

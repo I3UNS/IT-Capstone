@@ -6,7 +6,7 @@ import Recommender from "../components/Recommender/Recommender";
 const Home = () => {
 
     return (
-        <div className="bg-zinc-900 text-white px-10 py-8">
+        <div className="px-10 py-8 text-white bg-zinc-900">
             <Hero />
             <Recommender />
             <RecentlyAdded />

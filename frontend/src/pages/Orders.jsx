@@ -46,17 +46,17 @@ const Orders = () => {
   return (
     <>
       {!Order && (
-        <div className='h-[100%] flex items-center justify-center'><Loader /></div>
+        <div className='flex items-center justify-center h-[100%]'><Loader /></div>
       )}
 
      {Order && Order.length > 0 && (
-      <div className='h-[100%] p-0 md:p-4 text-zinc-100'>
-        <h1 className='text-3xl md:text-5xl font-semibold text-zinc-500 mb-8'>
+      <div className='p-0 md:p-4 h-[100%] text-zinc-100'>
+        <h1 className='mb-8 text-3xl md:text-5xl font-semibold text-zinc-500'>
           Orders
         </h1>
 
-        <div className='overflow-scroll h-50 w-full sm:h-120'>
-          <div className='mt-4 bg-zinc-800 w-full font-semibold border-b-4 border-zinc-400 rounded p-4 flex gap-2'>
+        <div className='h-50 sm:h-120 w-full overflow-scroll'>
+          <div className='flex gap-2 p-4 mt-4 w-full font-semibold border-b-4 border-zinc-400 bg-zinc-800 rounded'>
             <div className='w-[3%]'>
               <h1 className='text-center'>Sr.</h1>
             </div>
@@ -79,9 +79,9 @@ const Orders = () => {
 
           {Order.map(
             (items, i) => 
-              <div className='bg-zinc-800 w-full rounded p-4 flex gap-2 hover:bg-zinc-900'>
+              <div className='flex gap-2 p-4 w-full rounded bg-zinc-800 hover:bg-zinc-900'>
                 <div className='w-[3%]'>
-                  <h1 className='text-center font-bold'>{i+1}</h1>
+                  <h1 className='font-bold text-center'>{i+1}</h1>
                 </div>
                 <div className='w-[40%] md:w-[22%] hover:text-blue-500 hover:font-semibold hover:cursor-pointer transition-all duration-300'>
                   <Link
@@ -117,7 +117,7 @@ const Orders = () => {
                     <select 
                       name="status" 
                       id="" 
-                      className='bg-zinc-600 p-2 rounded w-[90%] appearance-none text-center'
+                      className='p-2 w-[90%] text-center bg-zinc-600 rounded appearance-none'
                       onChange={handleStatusUpdate}
                       value={Value.status}>
                       {[
@@ -146,7 +146,7 @@ const Orders = () => {
                 </div>
                     
                 <button 
-                className='flex flex-col-reverse items-center gap-2 hover:cursor-pointer hover:text-blue-500 transition-all duration-300'
+                className='flex flex-col-reverse items-center gap-2 hover:text-blue-500 hover:cursor-pointer transition-all duration-300'
                 onClick={() => {
                   setUserDiv("fixed");
                   setUserDivData(items.user);

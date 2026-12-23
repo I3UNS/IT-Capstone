@@ -30,9 +30,9 @@ const OrderHistory = () => {
       )}
 
      {History && History.length === 0 && (
-      <div className='h-[80vh] p-4 text-zinc-100'>
-        <div className='h-[100%] flex flex-col items-center justify-center'>
-          <h1 className='text-3xl sm:text-5xl font-semibold text-zinc-500 mb-8 text-center'>
+      <div className='p-4 h-[80vh] text-zinc-100'>
+        <div className='flex flex-col items-center justify-center h-[100%]'>
+          <h1 className='mb-8 text-3xl sm:text-5xl text-zinc-500 font-semibold text-center'>
             Your order history will show up here
           </h1>
         </div>
@@ -41,11 +41,11 @@ const OrderHistory = () => {
 
      {History && History.length > 0 && 
      (
-      <div className='h-[100%] p-0 md:p-4 text-zinc-100'>
-          <h1 className='text-3xl md:text-5xl font-semibold text-zinc-500 mb-8'>
+      <div className='p-0 md:p-4 h-[100%] text-zinc-100'>
+          <h1 className='mb-8 text-3xl md:text-5xl text-zinc-500 font-semibold'>
             Your Order History
           </h1>
-          <div className='mt-4 bg-zinc-800 w-full rounded py-2 px-4 flex gap-2'>
+          <div className='flex gap-2 py-2 px-4 mt-4 w-full bg-zinc-800 rounded'>
             <div className='w-[3%]'>
               <h1 className='text-center'>Sr.</h1>
             </div>
@@ -67,7 +67,7 @@ const OrderHistory = () => {
           </div>
 
         {History && History.map((items, i) => 
-          <div className='bg-zinc-800 w-full rounded py-2 px-4 flex gap-4 hover:bg-zinc-900 hover:cursor-pointer'>
+          <div className='flex gap-4 py-2 px-4 w-full bg-zinc-800 hover:bg-zinc-900 hover:cursor-pointer rounded'>
             <div className='w-[3%]'>
               <h1 className='text-center'>{i + 1}</h1>
             </div>
@@ -86,7 +86,7 @@ const OrderHistory = () => {
               <h1 className=''>${items.book.price}</h1>
             </div>
             <div className='w-[16%]'>
-              <h1 className='font-semibold text-green-500'>
+              <h1 className='text-green-500 font-semibold'>
                 {items.status === "Order placed" ? (
                   <div className='text-yellow-500'>{items.status}</div>
                 ) : items.status === "Cancelled" ? (

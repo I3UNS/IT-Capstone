@@ -41,8 +41,8 @@ const SignUp = () => {
   }
 
   return (
-    <div className='h-screen bg-zinc-900 px-12 py-8 flex flex-col items-center justify-center'>
-      <div className='bg-zinc-800 rounded-lg px-8 py-5 w-full md:w-3/6 lg:w-2/6'>
+    <div className='px-12 py-8 flex flex-col items-center justify-center h-screen bg-zinc-900'>
+      <div className='px-8 py-5 w-full md:w-3/6 lg:w-2/6 bg-zinc-800 rounded-lg'>
         <div className='mt-4'>
           <div>
             <label 
@@ -53,8 +53,8 @@ const SignUp = () => {
             </label>
             <input 
               type="text"
-              className='w-full mt-2 bg-zinc-900 text-zinc-100 p-2 border rounded-lg outline-none'
-              placeholder='username' 
+              className='p-2 mt-2 border w-full bg-zinc-900 text-zinc-100 outline-none rounded-lg'
+              placeholder='Username' 
               name='username'
               required
               value={Values.username}
@@ -72,7 +72,7 @@ const SignUp = () => {
             </label>
             <input 
               type="text"
-              className='w-full mt-2 bg-zinc-900 text-zinc-100 p-2 border rounded-lg outline-none'
+              className='p-2 mt-2 border w-full bg-zinc-900 text-zinc-100 outline-none rounded-lg'
               placeholder='xyz@example.com' 
               name='email'
               required
@@ -92,8 +92,8 @@ const SignUp = () => {
 
             <input 
               type="password"
-              className='w-full mt-2 bg-zinc-900 text-zinc-100 p-2 border rounded-lg outline-none'
-              placeholder='password' 
+              className='p-2 mt-2 border w-full bg-zinc-900 text-zinc-100 outline-none rounded-lg'
+              placeholder='Password' 
               name='password'
               id='password'
               required
@@ -104,22 +104,22 @@ const SignUp = () => {
               <input 
                 type="checkbox"
                 onChange={showPass}/>
-                <span className='text-white p-2'>Show Password</span>
+                <span className='p-2 text-white'>Show Password</span>
             </div>
           </div>
         </div>
         <div className='mt-4'>
           <div>
             <button 
-              className='w-full bg-blue-500 text-zinc-100 text-xl font-semibold p-2 outline-none rounded-xl hover:bg-zinc-300 hover:text-blue-600 transition-all duration-300 hover:cursor-pointer' 
+              className='p-2 w-full text-xl font-semibold bg-blue-500 text-zinc-100 outline-none rounded-xl hover:bg-zinc-300 hover:text-blue-600 transition-all duration-300 hover:cursor-pointer' 
               onClick={submit}
             >
               Sign Up
             </button>
           </div>
-          <p className='flex mt-4 justify-center text-zinc-200 font-semibold'>
+          <p className='flex justify-center mt-4 font-semibold text-zinc-200'>
             Already have an account? &nbsp;
-            <Link to="/login" className="hover:text-blue-500 text-nowrap">
+            <Link to="/login" className="text-nowrap hover:text-blue-500">
               <u>Login</u>
             </Link>
           </p>

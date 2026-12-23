@@ -27,20 +27,20 @@ const Profile = () => {
   }, [])
   
   return (
-    <div className='h-full sm:h-screen bg-zinc-900 px-2 md:px-12 py-8 flex flex-col md:flex-row gap-2 md:gap-4 text-white'>
+    <div className='flex flex-col md:flex-row gap-2 md:gap-4 px-2 md:px-12 py-8 h-full sm:h-screen text-white bg-zinc-900'>
       {!Profile && (
-        <div className='w-full h-[100%] flex items-center justify-center'>
+        <div className='flex items-center justify-center w-full h-[100%]'>
           <Loader />
         </div>
       )}
 
       {Profile && (
         <>
-        <div className='w-full px-4 sm:p-0 md:w-1/6'>
+        <div className='px-4 sm:p-0 w-full md:w-1/6'>
           <Sidebar data={Profile}/>
           <MobileNav />
         </div>
-        <div className='w-full px-4 sm:p-0 md:w-5/6 mt-20 sm:mt-0'>
+        <div className='px-4 sm:p-0 w-full md:w-5/6 mt-20 sm:mt-0'>
           <Outlet />
         </div>
       </>

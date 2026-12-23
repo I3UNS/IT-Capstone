@@ -22,23 +22,23 @@ const BookCard = ({data, wishlist}) => {
   }
 
   return (
-    <div className='bg-zinc-900 rounded p-4 sm:p-2 flex flex-col hover:bg-zinc-800 transition-all duration-300'>
+    <div className='flex flex-col p-4 sm:p-2 bg-zinc-900 hover:bg-zinc-800 transition-all duration-300 rounded'>
         <Link to={`/book-details/${data._id}`}>
             <div className='text-white h-[35vh] sm:h-[40vh] max-h-[65vh]'>
-                <div className='rounded flex items-center justify-center'>
+                <div className='flex items-center justify-center rounded'>
                     <img 
                       src={data.url} 
                       alt="/" 
-                      className='h-[20vh] md:h-[25vh] border-b-16 border-r-14 brightness-[70%] rounded border-zinc-600 object-cover'/>
+                      className='border-b-16 border-r-14 border-zinc-600 object-cover h-[20vh] md:h-[25vh] brightness-[70%] rounded'/>
                 </div>
                 <h2 className='mt-4 text-l font-semibold'>{data.title}</h2>
-                <p className='mt-2 text-zinc-400 text-xs font-semibold'>{data.author}</p>
-                <p className='mt-2 text-zinc-400 font-semibold text-xl'>${data.price}</p>
+                <p className='mt-2 text-xs text-zinc-400 font-semibold'>{data.author}</p>
+                <p className='mt-2 text-xl text-zinc-400 font-semibold'>${data.price}</p>
             </div>
         </Link>
         {wishlist && (
           <button 
-            className='w-full bg-red-400 text-2xl mt-4 px-4 py-2 rounded text-black hover:bg-white'
+            className='px-4 py-2 mt-4 text-2xl text-black bg-red-400 hover:bg-white w-full rounded'
             onClick={handleRemoveBook}
           >
             <GoBookmarkSlash className='w-full'/>

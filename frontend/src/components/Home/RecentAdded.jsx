@@ -16,14 +16,14 @@ const RecentAdded = () => {
   }, [])
   
   return (
-    <div className='mt-16 sm:mt-8 flex flex-col items-center md:block'>
+    <div className='flex flex-col items-center md:block mt-16 sm:mt-8'>
       <h4 className='text-3xl text-zinc-100 font-bold border-b-4 border-zinc-400'>Recently Added</h4>
       {!Book && (
         <div className='flex items-center justify-center my-8'>
           <Loader />{" "}
         </div>
       )}
-      <div className='my-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6'>
+      <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 my-8'>
         {Book && Book.map(
           ( items, i ) => 
           <div key={i}>

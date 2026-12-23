@@ -113,8 +113,8 @@ const UpdateBook = () => {
   }, []);
       
     return (
-    <div className='bg-zinc-900 h-full sm:h-[100%] py-4 sm:p-2 md:p-14'>
-        <h1 className='text-2xl md:text-4xl font-semibold text-zinc-500 mb-4 sm:mb-8 text-center sm:text-start'>
+    <div className='h-full sm:h-[100%] py-4 sm:p-2 md:p-14 bg-zinc-900'>
+        <h1 className='mb-4 sm:mb-8 text-2xl md:text-4xl font-semibold text-zinc-500 text-center sm:text-start'>
             Update Book
         </h1>
         <div className='p-6 bg-zinc-800 rounded'>
@@ -124,7 +124,7 @@ const UpdateBook = () => {
                 </label>
                 <input 
                     type="text"
-                    className='w-full mb-6 bg-zinc-900 text-zinc-100 p-2 outline-none' 
+                    className='w-full p-2 mb-6 bg-zinc-900 text-zinc-100  outline-none' 
                     placeholder='Image url'
                     name="url" 
                     required
@@ -138,7 +138,7 @@ const UpdateBook = () => {
                 </label>
                 <input 
                     type="text"
-                    className='w-full mb-6 bg-zinc-900 text-zinc-100 p-2 outline-none' 
+                    className='w-full p-2 mb-6 bg-zinc-900 text-zinc-100 outline-none' 
                     placeholder='Title of the book'
                     name="title" 
                     required
@@ -152,7 +152,7 @@ const UpdateBook = () => {
                 </label>
                 <input 
                     type="text"
-                    className='w-full mb-6 bg-zinc-900 text-zinc-100 p-2 outline-none' 
+                    className='w-full p-2 mb-6 bg-zinc-900 text-zinc-100 outline-none' 
                     placeholder='Author of the book'
                     name="author" 
                     required
@@ -187,7 +187,7 @@ const UpdateBook = () => {
                 </label>
                 <input 
                     type="number"
-                    className='w-full mb-6 bg-zinc-900 text-zinc-100 p-2 outline-none' 
+                    className='w-full p-2 mb-6 bg-zinc-900 text-zinc-100 outline-none' 
                     placeholder='Price of the book'
                     name="price" 
                     required
@@ -201,7 +201,7 @@ const UpdateBook = () => {
                 </label>
                 <input 
                     type="text"
-                    className='w-full mb-6 bg-zinc-900 text-zinc-100 p-2 outline-none' 
+                    className='w-full p-2 mb-6 bg-zinc-900 text-zinc-100 outline-none' 
                     placeholder='Description of the book'
                     name="desc" 
                     required
@@ -210,7 +210,7 @@ const UpdateBook = () => {
                 />
             </div>
             <button
-                className='block mx-auto mt-4 px-14 bg-blue-500 text-white font-semibold py-2 rounded-xl hover:bg-blue-600 transition-all duration-300'
+                className='block mx-auto mt-4 px-14 py-2 bg-blue-500 text-white font-semibold rounded-xl hover:bg-blue-600 transition-all duration-300'
                 onClick={submit}
             >
                 Submit

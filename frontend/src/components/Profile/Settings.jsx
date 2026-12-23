@@ -44,20 +44,20 @@ const Settings = () => {
   return (
     <>
       {!ProfileData && (
-        <div className='w-full h-full flex items-center justify-center'>
+        <div className='flex items-center justify-center w-full h-full'>
           <Loader />
         </div>
       )}
       {ProfileData && (
-        <div className='h-[100%] p-0 md:p-4 text-zinc-100'>
-          <h1 className='text-3xl md:text-5xl font-semibold text-zinc-500 mb-8'>
+        <div className='p-0 md:p-4 h-[100%] text-zinc-100'>
+          <h1 className='mb-8 text-3xl md:text-5xl font-semibold text-zinc-500'>
             Settings
           </h1>
-          <div className='flex flex-col bg-zinc-800 p-6 rounded gap-12 items-start justify-center'>
+          <div className='flex flex-col items-start justify-center gap-12 p-6 bg-zinc-800 rounded'>
             <div className=''>
               <label className='mr-20'>Username</label>
               <input 
-                className='px-10 py-2 rounded bg-zinc-600 text-gray-200 mt-2 font-semibold outline-none'
+                className='px-10 py-2 mt-2 text-gray-200 font-semibold bg-zinc-600 outline-none rounded'
                 type='text'
                 name='username'
                 value={ProfileData.username}
@@ -67,7 +67,7 @@ const Settings = () => {
             <div className=''>
               <label className='mr-28'>Email</label>
               <input 
-                className='px-10 py-2 rounded bg-zinc-600 text-gray-200 mt-2 font-semibold outline-none'
+                className='px-10 py-2 mt-2 text-gray-200 font-semibold bg-zinc-600 outline-none rounded'
                 type="email"
                 name='email'
                 value={ProfileData.email}
@@ -76,9 +76,9 @@ const Settings = () => {
               </input>
             </div>
           </div>
-          <div className='mt-10 flex justify-end'>
+          <div className='flex justify-end mt-10'>
             <button 
-              className='bg-zinc-600 text-gray-200 w-[45%] font-semibold px-3 py-2 rounded hover:bg-blue-600 transition-all duration-300'
+              className='px-3 py-2 text-gray-200 font-semibold bg-zinc-600 w-[45%] hover:bg-blue-600 transition-all duration-300 rounded'
               onClick={submit}
             >
               Update

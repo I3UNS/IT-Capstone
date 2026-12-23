@@ -80,18 +80,18 @@ const BookDetails = () => {
   return (
     <>
         {Book && (
-            <div className='px-6 h-full sm:h-screen md:px-12 py-8 bg-zinc-900 flex flex-col md:flex-row items-center justify-center gap-8'>
+            <div className='flex flex-col md:flex-row items-center justify-center gap-8 px-6 md:px-12 py-8 h-full sm:h-screen bg-zinc-900'>
                 <div className='w-full lg:w-[30%]'>
-                  <div className='bg-zinc-800 p-6 sm:p-4 rounded gap-8 flex flex-col sm:flex-row items-center sm:justify-around rounded-2xl'>
+                  <div className='flex flex-col sm:flex-row items-center sm:justify-around gap-8 p-6 sm:p-4 bg-zinc-800 rounded-2xl'>
                     <img 
                       src={Book.url} 
                       alt="/" 
-                      className='h-[30vh] lg:h-[50vh] lg:w-[120vh] brightness-[70%] rounded-xl'
+                      className='brightness-[70%] h-[30vh] lg:h-[50vh] lg:w-[120vh] rounded-xl'
                     />
                     {isUserLoggedIn === true && role ==="user" && (
                       <div className='grid grid-cols-2 sm:flex sm:flex-col gap-4 sm:mb-[70%] -mr-30'>
                         <button 
-                          className='bg-zinc-200 rounded-full text-3xl p-4 hover:text-blue-600 hover:scale-[110%] transition-all duration-300'
+                          className='p-4 text-3xl hover:text-blue-600 hover:scale-[110%] transition-all duration-300 bg-zinc-200 rounded-full'
                           onClick={() =>{
                             handleWishlist();
                             handleTrackWishlistInteraction();
@@ -100,7 +100,7 @@ const BookDetails = () => {
                           <CiBookmark />
                         </button>
                         <button 
-                          className='bg-zinc-200 rounded-full text-3xl p-4 hover:text-blue-600 hover:scale-[110%] transition-all duration-300 sm:mt-4'
+                          className='p-4 sm:mt-4 text-3xl hover:text-blue-600 hover:scale-[110%] transition-all duration-300 bg-zinc-200 rounded-full'
                           onClick={handleCart}
                         >
                           <FaCartShopping /> 
@@ -112,11 +112,11 @@ const BookDetails = () => {
                       <div className='grid grid-cols-2 sm:flex sm:flex-col gap-4 sm:mb-[70%] -mr-30'>
                         <Link
                           to={`/updateBook/${id}`} 
-                          className='bg-zinc-200 rounded-full text-3xl p-4 hover:text-blue-600 hover:scale-[110%] transition-all duration-300'>
+                          className='p-4 text-3xl hover:text-blue-600 hover:scale-[110%] transition-all duration-300 bg-zinc-200 rounded-full'>
                           <FaRegEdit />
                         </Link>
                         <button 
-                          className='bg-zinc-200 rounded-full text-3xl p-4 hover:text-blue-600 hover:scale-[110%] transition-all duration-300 sm:mt-4'
+                          className='p-4 sm:mt-4 text-3xl hover:text-blue-600 hover:scale-[110%] transition-all duration-300 bg-zinc-200 rounded-full'
                           onClick={handleDelete}>
                           <MdDeleteOutline /> 
                         </button>
@@ -125,17 +125,17 @@ const BookDetails = () => {
                   </div>
                 </div>
                 
-                <div className='p-4 w-full lg:w-3/6 sm:ms-[7%]'>
-                    <h1 className='text-2xl text-zinc-300 font-semibold sm:text-4xl'>{Book.title}</h1>
-                    <p className='text-zinc-400 mt-1 text-xl'>by <span className='text-zinc-300'>{Book.author}</span></p>
-                    <p className='text-zinc-400 mt-4 text-xl'>Genres: <span className='text-zinc-300'>{Book.genre.join(", ")}</span></p>
-                    <p className='text-zinc-500 mt-4 text-xl'>{Book.desc}</p>
-                    <p className='text-zinc-100 mt-4 text-3xl font-semibold'>${Book.price}</p>
+                <div className='p-4 sm:ms-[7%] w-full lg:w-3/6'>
+                    <h1 className='text-2xl sm:text-4xl text-zinc-300 font-semibold'>{Book.title}</h1>
+                    <p className='mt-1 text-xl text-zinc-400'>by <span className='text-zinc-300'>{Book.author}</span></p>
+                    <p className='mt-4 text-xl text-zinc-400'>Genres: <span className='text-zinc-300'>{Book.genre.join(", ")}</span></p>
+                    <p className='mt-4 text-xl text-zinc-500'>{Book.desc}</p>
+                    <p className='mt-4 text-3xl text-zinc-100 font-semibold'>${Book.price}</p>
                 </div>
             </div>    
         )}
         {!Book && 
-            <div className="h-screen bg-zinc-900 flex items-center justify-center">
+            <div className="flex items-center justify-center h-screen bg-zinc-900">
                 <Loader />{" "}
             </div>
         }
