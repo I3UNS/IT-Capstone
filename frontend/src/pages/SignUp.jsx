@@ -53,7 +53,7 @@ const SignUp = () => {
             </label>
             <input 
               type="text"
-              className='p-2 mt-2 border w-full bg-zinc-900 text-zinc-100 outline-none rounded-lg'
+              className='p-2 mt-2 w-full bg-zinc-900 text-zinc-100 outline-sky-500 focus:outline-2 rounded-lg'
               placeholder='Username' 
               name='username'
               required
@@ -72,7 +72,7 @@ const SignUp = () => {
             </label>
             <input 
               type="text"
-              className='p-2 mt-2 border w-full bg-zinc-900 text-zinc-100 outline-none rounded-lg'
+              className='p-2 mt-2 w-full bg-zinc-900 text-zinc-100 outline-sky-500 focus:outline-2 rounded-lg'
               placeholder='xyz@example.com' 
               name='email'
               required
@@ -92,7 +92,7 @@ const SignUp = () => {
 
             <input 
               type="password"
-              className='p-2 mt-2 border w-full bg-zinc-900 text-zinc-100 outline-none rounded-lg'
+              className='p-2 mt-2 w-full bg-zinc-900 text-zinc-100 outline-sky-500 focus:outline-2 rounded-lg'
               placeholder='Password' 
               name='password'
               id='password'

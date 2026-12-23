@@ -103,7 +103,7 @@ const Books = () => {
       
       <div className='grid justify-between items-start mt-6 sm:m-0'>
         <button 
-          className="block md:hidden mt-6 ms-4 text-4xl text-white hover:text-zinc-400" 
+          className="block md:hidden mt-6 ms-4 text-4xl text-white active:text-zinc-400" 
           onClick={() => {
             MobileFilter === "flex" ? setMobileFilter("hidden") : setMobileFilter("flex")
             MobileBooks === "grid" ? setMobileBooks("hidden") : setMobileBooks("grid")
