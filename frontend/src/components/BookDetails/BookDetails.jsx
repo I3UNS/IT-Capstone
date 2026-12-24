@@ -81,7 +81,7 @@ const BookDetails = () => {
     <>
         {Book && (
             <div className='flex flex-col md:flex-row items-center justify-center gap-8 px-6 md:px-12 py-8 h-full sm:h-screen bg-zinc-900'>
-                <div className='w-full lg:w-[30%]'>
+                <div className='w-full lg:w-[30%] px-10'>
                   <div className='flex flex-col sm:flex-row items-center sm:justify-around gap-8 p-6 sm:p-4 bg-zinc-800 rounded-2xl'>
                     <img 
                       src={Book.url} 
