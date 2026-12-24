@@ -18,7 +18,7 @@ const BookDetails = () => {
   useEffect(() => {
     const fetch = async() => {
       const response = await axios.get(
-        `http://localhost:3000/api/v1/get-book-by-id/${id}`
+        `https://it-capstone-jlxl.onrender.com/api/v1/get-book-by-id/${id}`
       );      
       setBook(response.data.data);
     };    
@@ -32,7 +32,7 @@ const BookDetails = () => {
   };
 
   const handleTrackWishlistInteraction = async (bookId, type) => {
-    const res = await fetch("http://localhost:3000/api/v1/track-interactions", {
+    const res = await fetch("https://it-capstone-jlxl.onrender.com/api/v1/track-interactions", {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -52,7 +52,7 @@ const BookDetails = () => {
 
   const handleWishlist = async () => {
     const response = await axios.put(
-      "http://localhost:3000/api/v1/add-book-to-wishlist", 
+      "https://it-capstone-jlxl.onrender.com/api/v1/add-book-to-wishlist", 
       {}, 
       { headers }
     )
@@ -60,7 +60,7 @@ const BookDetails = () => {
   };
   const handleCart = async () => {
     const response = await axios.put(
-      "http://localhost:3000/api/v1/add-to-cart",
+      "https://it-capstone-jlxl.onrender.com/api/v1/add-to-cart",
       {},
       { headers }
     )
@@ -70,7 +70,7 @@ const BookDetails = () => {
 
   const handleDelete = async () => {
     const response = await axios.delete(
-      "http://localhost:3000/api/v1/delete-book",
+      "https://it-capstone-jlxl.onrender.com/api/v1/delete-book",
       { headers }
     )
     alert(response.data.message);

@@ -13,7 +13,7 @@ const AddBook = () => {
     useEffect(() => {
       async function fetchGenres() {
         try {
-            const res = await fetch("http://localhost:3000/api/v1/books", 
+            const res = await fetch("https://it-capstone-jlxl.onrender.com/api/v1/books", 
             {headers: {
                 'Accept': 'application/json'
             }})
@@ -62,7 +62,7 @@ const AddBook = () => {
             alert("All fields are required");
         } else {
             const response = await axios.post(
-                "http://localhost:3000/api/v1/add-book",
+                "https://it-capstone-jlxl.onrender.com/api/v1/add-book",
                 Book,
                 { headers }
             );

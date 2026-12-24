@@ -25,7 +25,7 @@ const UpdateBook = () => {
     useEffect(() => {
           async function fetchGenres() {
             try {
-                const res = await fetch("http://localhost:3000/api/v1/books", 
+                const res = await fetch("https://it-capstone-jlxl.onrender.com/api/v1/books", 
                 {headers: {
                     'Accept': 'application/json'
                 }})
@@ -78,7 +78,7 @@ const UpdateBook = () => {
                 alert("All fields are required");
             } else {
                 const response = await axios.put(
-                    "http://localhost:3000/api/v1/update-book",
+                    "https://it-capstone-jlxl.onrender.com/api/v1/update-book",
                     Book,
                     { headers }
                 );
@@ -105,7 +105,7 @@ const UpdateBook = () => {
     useEffect(() => {
     const fetch = async() => {
       const response = await axios.get(
-        `http://localhost:3000/api/v1/get-book-by-id/${id}`
+        `https://it-capstone-jlxl.onrender.com/api/v1/get-book-by-id/${id}`
       );      
       setBook(response.data.data);
     };    

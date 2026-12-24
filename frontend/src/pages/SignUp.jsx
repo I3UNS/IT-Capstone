@@ -30,7 +30,7 @@ const SignUp = () => {
         alert("All fields are required");
       } else {
         const response = await axios.post(
-          "http://localhost:3000/api/v1/sign-up", Values);
+          "https://it-capstone-jlxl.onrender.com/api/v1/sign-up", Values);
         console.log(response.data.message);
         navigate("/login")
       }

@@ -15,7 +15,7 @@ const Wishlists = () => {
   useEffect(() => {
     const fetch = async () => {
       const response = await axios.get(
-        "http://localhost:3000/api/v1/get-user-wishlist",  
+        "https://it-capstone-jlxl.onrender.com/api/v1/get-user-wishlist",  
         { headers }
       )
       setWishlistBook(response.data.data);

@@ -1,14 +1,12 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
-import { useSelector } from 'react-redux'
 import Sidebar from '../components/Profile/Sidebar'
 import Loader from '../components/Loader/Loader'
 import MobileNav from '../components/Profile/MobileNav'
 
 const Profile = () => {
 
-  // const isLoggedIn = useSelector();
   const [Profile, setProfile] = useState();
   const headers = { 
     id: localStorage.getItem("id"),
@@ -18,7 +16,7 @@ const Profile = () => {
   useEffect(() => {
     const fetch = async () => {
       const response = await axios.get(
-        "http://localhost:3000/api/v1/get-user-information", 
+        "https://it-capstone-jlxl.onrender.com/api/v1/get-user-information", 
         { headers }
       );
       setProfile(response.data);

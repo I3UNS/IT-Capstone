@@ -9,7 +9,7 @@ const Recommender = () => {
 
   const fetchRecommendations = useCallback(async () => {
     try {
-      const response = await axios.get(`http://localhost:3000/api/v1/recommendations`, {
+      const response = await axios.get(`https://it-capstone-jlxl.onrender.com/api/v1/recommendations`, {
         headers: {
           'Accept': 'application/json',
           'Content-Type': 'application/json',

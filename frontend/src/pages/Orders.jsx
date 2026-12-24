@@ -20,7 +20,7 @@ const Orders = () => {
 
   useEffect(() => {
     const fetch = async() => {
-      const response = await axios.get("http://localhost:3000/api/v1/get-all-orders", 
+      const response = await axios.get("https://it-capstone-jlxl.onrender.com/api/v1/get-all-orders", 
         { headers }
       );
       setOrder(response.data.data);
@@ -36,7 +36,7 @@ const Orders = () => {
   const submitUpdates = async (i) => {
     const id = Order[i]._id;
     const response = await axios.put(
-      `http://localhost:3000/api/v1/update-order-status/${id}`,
+      `https://it-capstone-jlxl.onrender.com/api/v1/update-order-status/${id}`,
       Value, 
       { headers }
     );

@@ -20,7 +20,7 @@ const Settings = () => {
   useEffect(() => {
     const fetch = async () => {
       const response = await axios.get(
-        "http://localhost:3000/api/v1/get-user-information", 
+        "https://it-capstone-jlxl.onrender.com/api/v1/get-user-information", 
         { headers }
       );
       setProfileData(response.data);
@@ -34,7 +34,7 @@ const Settings = () => {
 
     const submit = async() =>{
       const response = await axios.put(
-        "http://localhost:3000/api/v1/update-user-information", 
+        "https://it-capstone-jlxl.onrender.com/api/v1/update-user-information", 
         Value, 
         { headers }
       );

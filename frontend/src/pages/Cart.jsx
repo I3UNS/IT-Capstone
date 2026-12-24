@@ -18,7 +18,7 @@ const Cart = () => {
   useEffect(() => {
     const fetch = async () => {
       const response = await axios.get(
-        "http://localhost:3000/api/v1/get-user-cart",
+        "https://it-capstone-jlxl.onrender.com/api/v1/get-user-cart",
         { headers }
       );
       setCart(response.data.data);
@@ -30,7 +30,7 @@ const Cart = () => {
 
     const mappedIds = Cart.map((items) => items._id);
 
-    const res = await fetch("http://localhost:3000/api/v1/track-interactions", {
+    const res = await fetch("https://it-capstone-jlxl.onrender.com/api/v1/track-interactions", {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -51,7 +51,7 @@ const Cart = () => {
 
   const deleteItem = async (bookid) => {
     const response = await axios.put(
-      `http://localhost:3000/api/v1/delete-from-cart/${bookid}`,
+      `https://it-capstone-jlxl.onrender.com/api/v1/delete-from-cart/${bookid}`,
       {},
       { headers }
     );
@@ -74,7 +74,7 @@ const Cart = () => {
     console.log("Success")
     try {
       const response = await axios.post(
-      "http://localhost:3000/api/v1/place-order",
+      "https://it-capstone-jlxl.onrender.com/api/v1/place-order",
       { order: Cart },
       { headers }
     );

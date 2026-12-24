@@ -12,7 +12,7 @@ const OrderHistory = () => {
 
   useEffect(() => {
     const fetch = async() => {
-      const response = await axios.get("http://localhost:3000/api/v1/get-order-history", 
+      const response = await axios.get("https://it-capstone-jlxl.onrender.com/api/v1/get-order-history", 
         { headers }
       );
       setHistory(response.data.data);

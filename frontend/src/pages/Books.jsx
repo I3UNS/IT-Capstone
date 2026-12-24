@@ -38,7 +38,7 @@ const Books = () => {
             ...(Author && ({ Author }))
           });
         
-          const res = await fetch(`http://localhost:3000/api/v1/books?${params}`,{
+          const res = await fetch(`https://it-capstone-jlxl.onrender.com/api/v1/books?${params}`,{
             signal: controller.signal,
             headers: {
                 'Accept': 'application/json'

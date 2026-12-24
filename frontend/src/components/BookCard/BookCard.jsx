@@ -13,7 +13,7 @@ const BookCard = ({data, wishlist}) => {
 
   const handleRemoveBook = async () => {
     const response = await axios.put(
-      "http://localhost:3000/api/v1/delete-book-from-wishlist",
+      "https://it-capstone-jlxl.onrender.com/api/v1/delete-book-from-wishlist",
       {},
       { headers }
     );
