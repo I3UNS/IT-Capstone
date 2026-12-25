@@ -25,7 +25,7 @@ const Profile = () => {
   }, [])
   
   return (
-    <div className='flex flex-col md:flex-row gap-2 md:gap-4 px-2 md:px-12 py-8 h-full sm:h-screen text-white bg-zinc-900'>
+    <div className='flex flex-col md:flex-row gap-2 md:gap-4 px-2 md:px-12 py-8 h-full text-white bg-zinc-900'>
       {!Profile && (
         <div className='flex items-center justify-center w-full h-[100%]'>
           <Loader />

@@ -25,19 +25,19 @@ const Wishlists = () => {
   }, [WishlistBook]);
   
   return (
-    <>
+    <div className='h-screen'>
       {!WishlistBook && (
         <div className='flex items-center justify-center w-full h-[100%]'>
           <Loader />
         </div>
       )}
         {WishlistBook && WishlistBook.length === 0 && 
-          <div className='flex items-center justify-center text-5xl text-zinc-400 font-semibold w-full h-[50%]'>
+          <div className='flex items-center justify-center text-5xl text-zinc-400 font-semibold w-full h-[100%]'>
             Your wishlist will show up here
           </div>
         }
         
-      <div className='grid grid-cols-2 sm:grid-cols-4 gap-4 px-2 h-72 sm:h-200 overflow-y-scroll'>
+      <div className='grid grid-cols-2 sm:grid-cols-4 gap-4 px-2 h-auto overflow-y-scroll'>
         {WishlistBook &&
           WishlistBook.map((items, i) => (
             <div key={i}>
@@ -46,7 +46,7 @@ const Wishlists = () => {
           ))
         }
       </div>
-    </>
+    </div>
     
   )
 }
