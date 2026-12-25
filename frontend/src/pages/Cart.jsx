@@ -87,7 +87,7 @@ const Cart = () => {
     
   
   return (
-    <div className='px-4 py-8 h-screen bg-zinc-900'>
+    <div className='px-4 py-8 h-full bg-zinc-900'>
       {!Cart && (
         <div className='flex items-center justify-center w-full h-[100%]'>
           <Loader />
@@ -148,7 +148,7 @@ const Cart = () => {
         )}
 
         {Cart && Cart.length > 0 && (
-          <div className='flex flex-col items-center sm:items-end justify-center p-4 mt-4 w-full border-t-4 border-zinc-400'>
+          <div className='flex flex-col items-center sm:items-end justify-center p-4 w-full border-t-4 border-zinc-400'>
             <div className='px-8 py-2 sm:px-8 sm:py-4 mt-2 bg-zinc-800 rounded'>
               <h1 className='text-2xl sm:text-3xl text-zinc-200 font-semibold'>
                 Total Amount
